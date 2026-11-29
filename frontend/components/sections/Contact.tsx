@@ -4,7 +4,7 @@ const contactLinks = [
   {
     label: "WhatsApp",
     description: "Conversar sobre um projeto",
-    href: "https://wa.me/557599568767",
+    href: "https://wa.me/5575999568767",
   },
   {
     label: "GitHub",
