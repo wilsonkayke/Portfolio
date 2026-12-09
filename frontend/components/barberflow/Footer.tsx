@@ -41,12 +41,20 @@ export default function Footer() {
               Kayke Wilson
             </Link>
           </p>
-          <Link
-            href="/"
-            className={`inline-flex min-h-11 items-center rounded-md font-medium text-neutral-300 transition-colors hover:text-(--bf-gold) ${focusRing}`}
-          >
-            Ver portfólio profissional
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <Link
+              href="/privacidade"
+              className={`inline-flex min-h-11 items-center rounded-md text-neutral-500 transition-colors hover:text-(--bf-gold) ${focusRing}`}
+            >
+              Privacidade
+            </Link>
+            <Link
+              href="/"
+              className={`inline-flex min-h-11 items-center rounded-md font-medium text-neutral-300 transition-colors hover:text-(--bf-gold) ${focusRing}`}
+            >
+              Ver portfólio profissional
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -2,7 +2,9 @@ import { Check, Clock } from "lucide-react";
 import ContactLink from "./ContactLink";
 import SectionHeading from "./SectionHeading";
 import { primaryButton, secondaryButton, sectionContainer } from "./theme";
-import { getContactHref } from "@/lib/barberflow/config";
+import { getContactDestinationType, getContactHref } from "@/lib/barberflow/config";
+import { trackProps } from "@/lib/analytics/events";
+import SectionViewTracker from "@/components/analytics/SectionViewTracker";
 import { cn } from "@/lib/utils";
 import { commercialModules } from "@/lib/barberflow/modules";
 
@@ -13,6 +15,11 @@ export default function Plans() {
       aria-labelledby="plans-title"
       className="scroll-mt-16 border-b border-(--bf-line) bg-(--bf-graphite)/40"
     >
+      <SectionViewTracker
+        targetId="modulos"
+        event="barberflow_modules_view"
+        params={{ contact_context: "commercial", button_location: "modules_section" }}
+      />
       <div className={`${sectionContainer} py-16 sm:py-20 lg:py-24`}>
         <SectionHeading
           id="plans-title"
@@ -23,7 +30,9 @@ export default function Plans() {
         />
 
         <ul className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
-          {commercialModules.map((module) => (
+          {commercialModules.map((module) => {
+            const href = getContactHref(module.contactMessage);
+            return (
             <li
               key={module.id}
               className={`relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
@@ -68,13 +77,23 @@ export default function Plans() {
               </div>
 
               <ContactLink
-                href={getContactHref(module.contactMessage)}
+                href={href}
+                tracking={trackProps(
+                  module.id === "plus" ? "barberflow_plus_click" : "barberflow_premium_click",
+                  {
+                    module_name: module.id,
+                    contact_context: "commercial",
+                    button_location: "modules_section",
+                    destination_type: getContactDestinationType(href),
+                  },
+                )}
                 className={cn(module.highlighted ? primaryButton : secondaryButton, "mt-8 w-full")}
               >
                 {module.ctaLabel}
               </ContactLink>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-neutral-500">

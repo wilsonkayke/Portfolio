@@ -6,6 +6,14 @@ import Brand from "./Brand";
 import { focusRing, primaryButton } from "./theme";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/lib/barberflow/content";
+import { trackProps } from "@/lib/analytics/events";
+
+const demoTracking = (location: string) =>
+  trackProps("barberflow_demo_click", {
+    contact_context: "commercial",
+    button_location: location,
+    destination_type: "internal_page",
+  });
 
 export default function Topbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +50,11 @@ export default function Topbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href="#contato" className={cn(primaryButton, "hidden min-h-10 sm:inline-flex")}>
+          <a
+            href="#contato"
+            {...demoTracking("topbar")}
+            className={cn(primaryButton, "hidden min-h-10 sm:inline-flex")}
+          >
             Solicitar demonstração
           </a>
 
@@ -78,7 +90,12 @@ export default function Topbar() {
             </li>
           ))}
           <li className="mt-2 sm:hidden">
-            <a href="#contato" onClick={close} className={cn(primaryButton, "w-full")}>
+            <a
+              href="#contato"
+              onClick={close}
+              {...demoTracking("mobile_menu")}
+              className={cn(primaryButton, "w-full")}
+            >
               Solicitar demonstração
             </a>
           </li>

@@ -3,7 +3,13 @@ import { ArrowRight, AtSign, CalendarCheck, FileText, MessageCircle } from "luci
 import ContactLink from "./ContactLink";
 import SectionHeading from "./SectionHeading";
 import { focusRing, primaryButton, secondaryButton, sectionContainer } from "./theme";
-import { commercialContact, getContactHref, getInstagramHref } from "@/lib/barberflow/config";
+import {
+  commercialContact,
+  getContactDestinationType,
+  getContactHref,
+  getInstagramHref,
+} from "@/lib/barberflow/config";
+import { trackProps, type AnalyticsEventName } from "@/lib/analytics/events";
 
 const requests = [
   {
@@ -14,6 +20,7 @@ const requests = [
     cta: "Quero uma demonstração",
     message: "Olá! Gostaria de agendar uma demonstração do BarberFlow.",
     primary: true,
+    event: "barberflow_demo_click" as AnalyticsEventName,
   },
   {
     icon: FileText,
@@ -23,6 +30,7 @@ const requests = [
     cta: "Quero um orçamento",
     message: "Olá! Gostaria de solicitar um orçamento do BarberFlow para a minha barbearia.",
     primary: false,
+    event: "barberflow_quote_click" as AnalyticsEventName,
   },
 ];
 
@@ -32,15 +40,16 @@ export default function Contact() {
     : null;
   const instagramHref = getInstagramHref();
 
-  const channels: { icon: LucideIcon; label: string; href: string }[] = [];
+  const channels: { icon: LucideIcon; label: string; href: string; event: AnalyticsEventName }[] = [];
   if (whatsappHref) {
-    channels.push({ icon: MessageCircle, label: "WhatsApp comercial", href: whatsappHref });
+    channels.push({ icon: MessageCircle, label: "WhatsApp comercial", href: whatsappHref, event: "whatsapp_click" });
   }
   if (instagramHref) {
     channels.push({
       icon: AtSign,
       label: `Instagram @${commercialContact.instagram}`,
       href: instagramHref,
+      event: "instagram_click",
     });
   }
 
@@ -55,7 +64,7 @@ export default function Contact() {
         />
 
         <ul className="mt-12 grid gap-5 md:grid-cols-2">
-          {requests.map(({ icon: Icon, title, description, cta, message, primary }) => (
+          {requests.map(({ icon: Icon, title, description, cta, message, primary, event }) => (
             <li
               key={title}
               className="flex flex-col rounded-2xl border border-(--bf-line) bg-(--bf-graphite) p-7 sm:p-8"
@@ -65,6 +74,11 @@ export default function Contact() {
               <p className="mt-2 flex-1 text-sm leading-6 text-(--bf-muted)">{description}</p>
               <ContactLink
                 href={getContactHref(message)}
+                tracking={trackProps(event, {
+                  contact_context: "commercial",
+                  button_location: "contact_section",
+                  destination_type: getContactDestinationType(getContactHref(message)),
+                })}
                 className={`mt-7 self-start ${primary ? primaryButton : secondaryButton}`}
               >
                 {cta}
@@ -79,10 +93,15 @@ export default function Contact() {
             <>
               <p className="text-sm text-(--bf-muted)">Fale também pelos nossos canais:</p>
               <ul className="flex flex-wrap gap-3">
-                {channels.map(({ icon: Icon, label, href }) => (
+                {channels.map(({ icon: Icon, label, href, event }) => (
                   <li key={href}>
                     <ContactLink
                       href={href}
+                      tracking={trackProps(event, {
+                        contact_context: "commercial",
+                        button_location: "contact_section",
+                        destination_type: event === "whatsapp_click" ? "whatsapp" : "instagram",
+                      })}
                       className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-white transition-colors hover:text-(--bf-gold-soft) ${focusRing}`}
                     >
                       <Icon aria-hidden="true" className="size-4 text-(--bf-gold)" />

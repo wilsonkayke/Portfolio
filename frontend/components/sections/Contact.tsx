@@ -1,3 +1,5 @@
+import { trackProps } from "@/lib/analytics/events";
+
 const email = "kaykedev42@email.com";
 
 const contactLinks = [
@@ -5,11 +7,21 @@ const contactLinks = [
     label: "WhatsApp",
     description: "Conversar sobre um projeto",
     href: "https://wa.me/5575999568767",
+    tracking: trackProps("whatsapp_click", {
+      contact_context: "professional",
+      button_location: "contact_section",
+      destination_type: "whatsapp",
+    }),
   },
   {
     label: "GitHub",
     description: "Ver meus repositórios",
     href: "https://github.com/wilsonkayke?tab=repositories",
+    tracking: trackProps("github_click", {
+      contact_context: "professional",
+      button_location: "contact_section",
+      destination_type: "github",
+    }),
   },
 ];
 
@@ -42,14 +54,24 @@ export default function Contact() {
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href={`mailto:${email}`}
+                {...trackProps("email_click", {
+                  contact_context: "professional",
+                  button_location: "contact_section",
+                  destination_type: "email",
+                })}
                 className="inline-flex min-h-11 items-center rounded-lg bg-green-400 px-4 text-sm font-semibold text-neutral-950 transition-colors hover:bg-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"
               >
                 Enviar e-mail
               </a>
 
               <a
-                href="/Curriculo_kayke_wilson.pdf"
-                download="Curriculo_kayke_wilson.pdf"
+                href="/Curriculo_Kayke_Wilson.pdf"
+                download="Curriculo_Kayke_Wilson.pdf"
+                {...trackProps("resume_download_click", {
+                  contact_context: "professional",
+                  button_location: "contact_section",
+                  destination_type: "file",
+                })}
                 className="inline-flex min-h-11 items-center rounded-lg border border-neutral-700 px-4 text-sm font-semibold transition-colors hover:border-green-400 hover:text-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"
               >
                 Baixar currículo (PDF)
@@ -58,10 +80,11 @@ export default function Contact() {
           </div>
 
           <ul className="divide-y divide-neutral-800 border-t border-neutral-800 pt-2 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            {contactLinks.map(({ label, description, href }) => (
+            {contactLinks.map(({ label, description, href, tracking }) => (
               <li key={label} className="py-1">
                 <a
                   href={href}
+                  {...tracking}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-4 rounded-lg px-3 py-3 transition-colors hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"

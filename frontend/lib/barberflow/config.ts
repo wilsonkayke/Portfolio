@@ -35,3 +35,8 @@ export function getInstagramHref(): string | null {
 export function isExternalHref(href: string): boolean {
   return href.startsWith("http");
 }
+
+/** Destino de um link de contato, usado no parâmetro destination_type das métricas. */
+export function getContactDestinationType(href: string): "whatsapp" | "internal_page" {
+  return href.startsWith("https://wa.me/") ? "whatsapp" : "internal_page";
+}
