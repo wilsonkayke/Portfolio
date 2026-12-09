@@ -1,8 +1,12 @@
 'use client';
 
-import Link from "next/link";
+import { trackProps } from "@/lib/analytics/events";
+import type { ProjectSlug } from "@/lib/analytics/projects";
+import { pagePath as barberflowPagePath } from "@/lib/barberflow/config";
 
 type Project = {
+  /** Identificador usado nas métricas (lib/analytics/projects.ts). */
+  slug: ProjectSlug;
   title: string;
   description: string;
   technologies: string[];
@@ -13,14 +17,16 @@ type Project = {
 
 const projects: Project[] = [
   {
+    slug: "barberflow",
     title: "BarberFlow",
     description:
       "Sistema de agendamento e fila digital para barbearias. O cliente reserva um horário e acompanha sua posição na fila. No painel administrativo, a equipe chama o próximo cliente e finaliza o atendimento.",
     technologies: ["Next.js", "React", "Tailwind CSS", "Python", "FastAPI", "MongoDB"],
-    demo: "/projetos/barberflow",
+    demo: barberflowPagePath,
     github: "https://github.com/wilsonkayke/FrontBarber90-",
   },
   {
+    slug: "loja-roupas",
     title: "Loja de Roupas",
     description:
       "Catálogo online para uma loja de roupas. O cliente navega pelas peças, consulta fotos e descrições e pode seguir para o WhatsApp para fazer o pedido.",
@@ -54,9 +60,10 @@ export default function Projects() {
         </h2>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-10 lg:gap-6">
-          {projects.map(({ title, description, technologies, demo, github, inProgress }) => (
+          {projects.map(({ slug, title, description, technologies, demo, github, inProgress }) => (
             <article
               key={title}
+              {...trackProps("project_click", { project_name: slug, button_location: "project_card" })}
               className="flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950 p-5 sm:p-7"
             >
               <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
@@ -91,6 +98,11 @@ export default function Projects() {
                 <a
                   href={demo}
                   aria-label={`Abrir ${title}`}
+                  {...trackProps("project_demo_click", {
+                    project_name: slug,
+                    button_location: "project_card",
+                    destination_type: demo.startsWith("/") ? "internal_page" : "external_site",
+                  })}
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-green-400 px-4 text-sm font-semibold text-neutral-950 transition-colors hover:bg-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"
                 >
                   Abrir projeto <span aria-hidden="true">↗</span>
@@ -99,6 +111,11 @@ export default function Projects() {
                 <a
                   href={github}
                   aria-label={`Ver código de ${title} no GitHub`}
+                  {...trackProps("project_repository_click", {
+                    project_name: slug,
+                    button_location: "project_card",
+                    destination_type: "github",
+                  })}
                   className="inline-flex min-h-11 items-center rounded-lg border border-neutral-700 px-4 text-sm font-semibold text-white transition-colors hover:border-green-400 hover:text-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"
                 >
                   Código no GitHub

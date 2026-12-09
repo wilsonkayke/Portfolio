@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { primaryButton, secondaryButton, sectionContainer } from "./theme";
+import { trackProps } from "@/lib/analytics/events";
 
 const highlights = ["Agendamento online", "Fila digital", "Painel administrativo"];
 
@@ -39,7 +40,15 @@ export default function Hero() {
               Conheça nossos módulos
               <ArrowRight aria-hidden="true" className="size-4" />
             </a>
-            <a href="#contato" className={secondaryButton}>
+            <a
+              href="#contato"
+              className={secondaryButton}
+              {...trackProps("barberflow_demo_click", {
+                contact_context: "commercial",
+                button_location: "hero",
+                destination_type: "internal_page",
+              })}
+            >
               Solicitar demonstração
             </a>
           </div>

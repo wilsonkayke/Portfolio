@@ -17,6 +17,7 @@ import {
   screenshots,
   type ScreenshotGroup,
 } from "@/lib/barberflow/content";
+import { trackProps } from "@/lib/analytics/events";
 
 const groups: { name: ScreenshotGroup; label: string }[] = [
   { name: "Cliente", label: "Telas do cliente" },
@@ -77,6 +78,10 @@ export default function Screenshots() {
                       <button
                         type="button"
                         onClick={() => setActiveIndex(index)}
+                        {...trackProps("screenshot_view", {
+                          screenshot_name: shot.file.replace(/\.png$/, ""),
+                          button_location: "gallery",
+                        })}
                         aria-label={`Ampliar tela: ${shot.title}`}
                         className={`group block w-full overflow-hidden rounded-xl border border-(--bf-line) bg-(--bf-graphite) text-left transition-colors hover:border-(--bf-gold)/50 ${focusRing}`}
                       >
