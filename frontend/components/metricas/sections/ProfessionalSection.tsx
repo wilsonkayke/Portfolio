@@ -3,7 +3,9 @@
 import type { LucideIcon } from "lucide-react";
 import { AtSign, Code2, FileDown, Link2, Mail, MessageCircle } from "lucide-react";
 import type { AnalyticsEventName } from "@/lib/analytics/events";
-import { formatNumber } from "@/lib/analytics/format";
+import { useMessages } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
+import { useFormatters } from "../useFormatters";
 import BarList from "../BarList";
 import MetricCard from "../MetricCard";
 import Panel from "../Panel";
@@ -20,14 +22,12 @@ const ICONS: Partial<Record<AnalyticsEventName, LucideIcon>> = {
   instagram_click: AtSign,
 };
 
-const LABELS: Partial<Record<AnalyticsEventName, string>> = {
-  resume_download_click: "Solicitações de download do currículo",
-  whatsapp_click: "WhatsApp profissional",
-  instagram_click: "Instagram profissional",
-};
-
 /** Indicadores individuais, evolução e ranking dos contatos profissionais. */
 export default function ProfessionalSection() {
+  const messages = useMessages().metricas;
+  const t = messages.professional;
+  const f = useFormatters();
+  const LABELS: Partial<Record<AnalyticsEventName, string>> = t.labels;
   return (
     <SectionShell section="professional">
       {(data) => (
@@ -38,23 +38,23 @@ export default function ProfessionalSection() {
                 key={item.event}
                 label={LABELS[item.event] ?? item.label}
                 metric={{ value: item.count, previous: item.previous }}
-                format={item.contextAvailable ? formatNumber : () => "—"}
+                format={item.contextAvailable ? f.number : () => "—"}
                 icon={ICONS[item.event]}
                 hint={
                   !item.contextAvailable
-                    ? "Requer a dimensão contact_context."
+                    ? t.requiresContext
                     : item.event === "resume_download_click"
-                      ? "Cliques no botão. A conclusão do download não pode ser verificada."
+                      ? t.resumeHint
                       : item.event === "linkedin_click" && item.count === 0
-                        ? "O site ainda não possui link para o LinkedIn."
-                        : `${formatNumber(item.users)} visitantes únicos`
+                        ? t.linkedinHint
+                        : format(messages.common.uniqueVisitors, { count: f.number(item.users) })
                 }
               />
             ))}
           </div>
 
           <div className="grid gap-4 xl:grid-cols-3">
-            <Panel title="Evolução das interações" className="xl:col-span-2">
+            <Panel title={t.trend} className="xl:col-span-2">
               <TrafficChart
                 data={data.daily}
                 series={data.items
@@ -66,7 +66,7 @@ export default function ProfessionalSection() {
                   }))}
               />
             </Panel>
-            <Panel title="Ranking das interações">
+            <Panel title={t.ranking}>
               <BarList
                 items={data.items
                   .filter((item) => item.contextAvailable)

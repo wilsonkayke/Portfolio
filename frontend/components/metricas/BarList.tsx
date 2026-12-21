@@ -1,5 +1,7 @@
-import { formatNumber, formatPercent } from "@/lib/analytics/format";
+"use client";
+
 import { EmptyData } from "./Panel";
+import { useFormatters } from "./useFormatters";
 
 type BarListItem = { name: string; value: number; detail?: string };
 
@@ -19,8 +21,10 @@ export default function BarList({
   valueLabel,
   showShare = false,
   emptyMessage,
-  format = formatNumber,
+  format,
 }: BarListProps) {
+  const f = useFormatters();
+  const formatValue = format ?? f.number;
   const visible = items.filter((item) => item.value > 0);
   if (visible.length === 0) return <EmptyData message={emptyMessage} />;
 
@@ -43,9 +47,9 @@ export default function BarList({
               {item.detail && <span className="block truncate text-xs text-neutral-500">{item.detail}</span>}
             </span>
             <span className="shrink-0 text-right tabular-nums">
-              <span className="font-medium text-white">{format(item.value)}</span>
+              <span className="font-medium text-white">{formatValue(item.value)}</span>
               {showShare && (
-                <span className="ml-2 text-xs text-(--m-muted)">{formatPercent(item.value / total)}</span>
+                <span className="ml-2 text-xs text-(--m-muted)">{f.percent(item.value / total)}</span>
               )}
             </span>
           </span>

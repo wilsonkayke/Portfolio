@@ -1,6 +1,5 @@
 import "server-only";
 import {
-  ANALYTICS_EVENTS,
   PROFESSIONAL_EVENTS,
   SHARED_CONTACT_EVENTS,
   type AnalyticsEventName,
@@ -72,7 +71,7 @@ export async function getProfessional(ctx: SectionContext): Promise<Professional
     const current = rowsFor(rows, "current");
     return {
       event,
-      label: ANALYTICS_EVENTS[event].label,
+      label: ctx.m.events[event],
       count: sumMetric(current, "eventCount"),
       users: sumMetric(current, "totalUsers"),
       previous: ctx.previous ? sumMetric(rowsFor(rows, "previous"), "eventCount") : null,

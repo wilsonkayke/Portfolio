@@ -11,7 +11,8 @@ import {
   YAxis,
 } from "recharts";
 import { formatDateLabel } from "@/lib/analytics/dates";
-import { formatNumber } from "@/lib/analytics/format";
+import { useLocale } from "@/components/i18n/I18nProvider";
+import { useFormatters } from "./useFormatters";
 import { EmptyData } from "./Panel";
 import { chartColors, tooltipStyle } from "./theme";
 
@@ -25,6 +26,8 @@ type TrafficChartProps = {
 
 /** Evolução diária de uma ou mais métricas. */
 export default function TrafficChart({ data, series, height = 260 }: TrafficChartProps) {
+  const locale = useLocale();
+  const f = useFormatters();
   const hasData = data.some((point) => series.some(({ key }) => Number(point[key]) > 0));
   if (!hasData) return <EmptyData />;
 
@@ -43,7 +46,7 @@ export default function TrafficChart({ data, series, height = 260 }: TrafficChar
           <CartesianGrid stroke={chartColors.grid} vertical={false} />
           <XAxis
             dataKey="date"
-            tickFormatter={(value: string) => formatDateLabel(value)}
+            tickFormatter={(value: string) => formatDateLabel(value, undefined, locale)}
             stroke={chartColors.axis}
             fontSize={11}
             tickLine={false}
@@ -60,8 +63,8 @@ export default function TrafficChart({ data, series, height = 260 }: TrafficChar
           />
           <Tooltip
             {...tooltipStyle}
-            labelFormatter={(value) => formatDateLabel(String(value), { day: "2-digit", month: "short", year: "numeric" })}
-            formatter={(value, name) => [formatNumber(Number(value)), name]}
+            labelFormatter={(value) => formatDateLabel(String(value), { day: "2-digit", month: "short", year: "numeric" }, locale)}
+            formatter={(value, name) => [f.number(Number(value)), name]}
           />
           {series.length > 1 && (
             <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: chartColors.text }} />

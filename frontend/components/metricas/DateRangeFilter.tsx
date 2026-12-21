@@ -6,10 +6,14 @@ import { CalendarRange } from "lucide-react";
 import {
   addDays,
   PERIOD_PRESETS,
+  MAX_RANGE_DAYS,
   resolveRange,
   todayInTimezone,
   type PeriodPreset,
+  type RangeErrorCode,
 } from "@/lib/analytics/dates";
+import { format } from "@/lib/i18n/messages";
+import { useMessages } from "@/components/i18n/I18nProvider";
 import { focusRing } from "./theme";
 import { useDashboardFilters } from "./useDashboardFilters";
 
@@ -25,7 +29,8 @@ export default function DateRangeFilter() {
   const [customOpen, setCustomOpen] = useState(filters.preset === "custom");
   const [start, setStart] = useState(filters.start ?? addDays(today, -13));
   const [end, setEnd] = useState(filters.end ?? today);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<RangeErrorCode | null>(null);
+  const t = useMessages().metricas.filters;
 
   const navigate = (next: { preset: PeriodPreset; start?: string; end?: string; compare?: boolean }) => {
     const params = new URLSearchParams({ periodo: next.preset });
@@ -63,8 +68,8 @@ export default function DateRangeFilter() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Período" className="flex flex-wrap gap-1 rounded-lg border border-(--m-line) bg-(--m-surface) p-1">
-          {PERIOD_PRESETS.map(({ value, label }) => (
+        <div role="group" aria-label={t.periodLabel} className="flex flex-wrap gap-1 rounded-lg border border-(--m-line) bg-(--m-surface) p-1">
+          {PERIOD_PRESETS.map(({ value }) => (
             <button
               key={value}
               type="button"
@@ -74,7 +79,7 @@ export default function DateRangeFilter() {
                 selected === value ? "bg-(--m-blue)/15 text-(--m-blue)" : "text-(--m-muted) hover:text-white"
               }`}
             >
-              {label}
+              {t.presets[value]}
             </button>
           ))}
         </div>
@@ -93,18 +98,18 @@ export default function DateRangeFilter() {
             }
             className="size-4 accent-(--m-blue)"
           />
-          Comparar com o período anterior
+          {t.compare}
         </label>
       </div>
 
       {customOpen && (
-        <form onSubmit={applyCustom} className="flex flex-wrap items-end gap-2" aria-label="Período personalizado">
+        <form onSubmit={applyCustom} className="flex flex-wrap items-end gap-2" aria-label={t.customLabel}>
           <label className="flex flex-col gap-1 text-xs text-(--m-muted)">
-            Início
+            {t.start}
             <input type="date" value={start} max={end} onChange={(event) => setStart(event.target.value)} className={control} required />
           </label>
           <label className="flex flex-col gap-1 text-xs text-(--m-muted)">
-            Fim
+            {t.end}
             <input type="date" value={end} min={start} max={today} onChange={(event) => setEnd(event.target.value)} className={control} required />
           </label>
           <button
@@ -112,11 +117,11 @@ export default function DateRangeFilter() {
             className={`inline-flex min-h-9 items-center gap-2 rounded-lg bg-(--m-blue) px-4 text-sm font-semibold text-neutral-950 transition-colors hover:bg-blue-300 ${focusRing}`}
           >
             <CalendarRange aria-hidden="true" className="size-4" />
-            Aplicar
+            {t.apply}
           </button>
           {error && (
             <p role="alert" className="w-full text-xs text-(--m-red)">
-              {error}
+              {format(t.errors[error], { max: MAX_RANGE_DAYS })}
             </p>
           )}
         </form>

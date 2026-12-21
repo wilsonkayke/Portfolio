@@ -3,20 +3,18 @@ import type { AudienceData, NamedValue } from "../../types";
 import { runReports, type GaRow } from "../ga-client";
 import { currentRange, dims, mets, orderByMetric, type SectionContext } from "../report-utils";
 
-const DEVICE_LABELS: Record<string, string> = {
-  mobile: "Celular",
-  desktop: "Computador",
-  tablet: "Tablet",
-  "smart tv": "Smart TV",
-};
-
 const NOT_SET = "(not set)";
 
-function toNamed(rows: GaRow[], dimension: string, label = (value: string) => value): NamedValue[] {
+function toNamed(
+  ctx: SectionContext,
+  rows: GaRow[],
+  dimension: string,
+  label = (value: string) => value,
+): NamedValue[] {
   return rows.map((row) => {
     const value = row.dimensions[dimension];
     return {
-      name: value === NOT_SET || !value ? "Não identificado" : label(value),
+      name: value === NOT_SET || !value ? ctx.m.notIdentified : label(value),
       value: row.metrics.activeUsers ?? 0,
     };
   });
@@ -46,13 +44,15 @@ export async function getAudience(ctx: SectionContext): Promise<AudienceData> {
     },
   ]);
 
+  const deviceLabels: Record<string, string> = ctx.m.devices;
+
   return {
-    devices: toNamed(devices, "deviceCategory", (value) => DEVICE_LABELS[value] ?? value),
-    browsers: toNamed(browsers, "browser"),
-    operatingSystems: toNamed(systems, "operatingSystem"),
-    countries: toNamed(countries, "country"),
-    regions: toNamed(regions, "region"),
-    cities: toNamed(cities, "city"),
+    devices: toNamed(ctx, devices, "deviceCategory", (value) => deviceLabels[value] ?? value),
+    browsers: toNamed(ctx, browsers, "browser"),
+    operatingSystems: toNamed(ctx, systems, "operatingSystem"),
+    countries: toNamed(ctx, countries, "country"),
+    regions: toNamed(ctx, regions, "region"),
+    cities: toNamed(ctx, cities, "city"),
     heatmap: heatmap.map((row) => ({
       day: Number(row.dimensions.dayOfWeek),
       hour: Number(row.dimensions.hour),

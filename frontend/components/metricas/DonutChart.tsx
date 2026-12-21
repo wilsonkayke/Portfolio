@@ -1,7 +1,7 @@
 "use client";
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { formatNumber, formatPercent } from "@/lib/analytics/format";
+import { useFormatters } from "./useFormatters";
 import { EmptyData } from "./Panel";
 import { categoricalBlues, tooltipStyle } from "./theme";
 
@@ -13,6 +13,7 @@ type DonutChartProps = {
 
 /** Participação percentual de categorias (dispositivos, módulos…). */
 export default function DonutChart({ items, colors = categoricalBlues, centerLabel }: DonutChartProps) {
+  const f = useFormatters();
   const visible = items.filter((item) => item.value > 0);
   const total = visible.reduce((sum, item) => sum + item.value, 0);
   if (total === 0) return <EmptyData />;
@@ -38,12 +39,12 @@ export default function DonutChart({ items, colors = categoricalBlues, centerLab
             </Pie>
             <Tooltip
               {...tooltipStyle}
-              formatter={(value, name) => [`${formatNumber(Number(value))} (${formatPercent(Number(value) / total)})`, name]}
+              formatter={(value, name) => [`${f.number(Number(value))} (${f.percent(Number(value) / total)})`, name]}
             />
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-lg font-semibold text-white tabular-nums">{formatNumber(total)}</span>
+          <span className="text-lg font-semibold text-white tabular-nums">{f.number(total)}</span>
           {centerLabel && <span className="text-[11px] text-(--m-muted)">{centerLabel}</span>}
         </div>
       </div>
@@ -55,8 +56,8 @@ export default function DonutChart({ items, colors = categoricalBlues, centerLab
               <span className="truncate text-neutral-200">{item.name}</span>
             </span>
             <span className="shrink-0 tabular-nums text-white">
-              {formatPercent(item.value / total)}
-              <span className="ml-2 text-xs text-(--m-muted)">{formatNumber(item.value)}</span>
+              {f.percent(item.value / total)}
+              <span className="ml-2 text-xs text-(--m-muted)">{f.number(item.value)}</span>
             </span>
           </li>
         ))}

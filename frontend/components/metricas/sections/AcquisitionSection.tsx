@@ -1,6 +1,8 @@
 "use client";
 
-import { formatNumber, formatPercent } from "@/lib/analytics/format";
+import { useMessages } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
+import { useFormatters } from "../useFormatters";
 import type { AcquisitionData } from "@/lib/analytics/types";
 import BarList from "../BarList";
 import DonutChart from "../DonutChart";
@@ -9,15 +11,18 @@ import SectionShell from "../SectionShell";
 
 /** Principais origens agrupadas e canais padrão do GA4. */
 function TrafficSources({ data }: { data: AcquisitionData }) {
+  const messages = useMessages().metricas;
+  const t = messages.acquisition;
+  const f = useFormatters();
   return (
     <div className="grid gap-4 xl:grid-cols-3">
-      <Panel title="Origens dos visitantes" description="Sessões agrupadas por origem.">
-        <DonutChart items={data.buckets} centerLabel="sessões" />
+      <Panel title={t.sources} description={t.sourcesDescription}>
+        <DonutChart items={data.buckets} centerLabel={messages.common.sessionsLower} />
       </Panel>
-      <Panel title="Canais do GA4" description="Agrupamento padrão de canais.">
-        <BarList items={data.channels.map((channel) => ({ name: channel.name, value: channel.value, detail: `${formatNumber(channel.users)} visitantes` }))} showShare />
+      <Panel title={t.channels} description={t.channelsDescription}>
+        <BarList items={data.channels.map((channel) => ({ name: channel.name, value: channel.value, detail: format(messages.common.visitors, { count: f.number(channel.users) }) }))} showShare />
       </Panel>
-      <Panel title="Origem / mídia">
+      <Panel title={t.sourceMedium}>
         <BarList items={data.sources.map((source) => ({ name: `${source.source} / ${source.medium}`, value: source.sessions }))} />
       </Panel>
     </div>
@@ -25,10 +30,11 @@ function TrafficSources({ data }: { data: AcquisitionData }) {
 }
 
 function CampaignsTable({ campaigns }: { campaigns: AcquisitionData["campaigns"] }) {
+  const messages = useMessages().metricas;
+  const t = messages.acquisition;
+  const f = useFormatters();
   if (campaigns.length === 0) {
-    return (
-      <EmptyData message="Nenhuma campanha UTM registrada no período. Use links com utm_source, utm_medium, utm_campaign e utm_content." />
-    );
+    return <EmptyData message={t.campaignsEmpty} />;
   }
 
   return (
@@ -40,9 +46,9 @@ function CampaignsTable({ campaigns }: { campaigns: AcquisitionData["campaigns"]
             <th scope="col" className="py-2 pr-4 font-medium">utm_source</th>
             <th scope="col" className="py-2 pr-4 font-medium">utm_medium</th>
             <th scope="col" className="py-2 pr-4 font-medium">utm_content</th>
-            <th scope="col" className="py-2 pr-4 text-right font-medium">Sessões</th>
-            <th scope="col" className="py-2 pr-4 text-right font-medium">Visitantes</th>
-            <th scope="col" className="py-2 text-right font-medium">Engajamento</th>
+            <th scope="col" className="py-2 pr-4 text-right font-medium">{messages.common.sessions}</th>
+            <th scope="col" className="py-2 pr-4 text-right font-medium">{t.visitors}</th>
+            <th scope="col" className="py-2 text-right font-medium">{t.engagement}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-(--m-line) text-neutral-200">
@@ -52,10 +58,10 @@ function CampaignsTable({ campaigns }: { campaigns: AcquisitionData["campaigns"]
               <td className="py-2.5 pr-4">{campaign.source}</td>
               <td className="py-2.5 pr-4">{campaign.medium}</td>
               <td className="py-2.5 pr-4">{campaign.content}</td>
-              <td className="py-2.5 pr-4 text-right tabular-nums">{formatNumber(campaign.sessions)}</td>
-              <td className="py-2.5 pr-4 text-right tabular-nums">{formatNumber(campaign.users)}</td>
+              <td className="py-2.5 pr-4 text-right tabular-nums">{f.number(campaign.sessions)}</td>
+              <td className="py-2.5 pr-4 text-right tabular-nums">{f.number(campaign.users)}</td>
               <td className="py-2.5 text-right tabular-nums">
-                {formatPercent(campaign.sessions > 0 ? campaign.engagedSessions / campaign.sessions : null)}
+                {f.percent(campaign.sessions > 0 ? campaign.engagedSessions / campaign.sessions : null)}
               </td>
             </tr>
           ))}
@@ -66,14 +72,15 @@ function CampaignsTable({ campaigns }: { campaigns: AcquisitionData["campaigns"]
 }
 
 export default function AcquisitionSection() {
+  const t = useMessages().metricas.acquisition;
   return (
     <SectionShell section="acquisition">
       {(data) => (
         <>
           <TrafficSources data={data} />
           <Panel
-            title="Campanhas UTM"
-            description="Exemplo de link: ?utm_source=instagram&utm_medium=social&utm_campaign=prospeccao_salvador&utm_content=story"
+            title={t.campaigns}
+            description={t.campaignsDescription}
           >
             <CampaignsTable campaigns={data.campaigns} />
           </Panel>

@@ -1,17 +1,10 @@
-const experiencias = [
-  {
-    titulo: "BarberFlow",
-    descricao:
-      "Sistema de agendamento e fila digital para barbearias. O cliente acompanha sua posição na fila, e a barbearia gerencia os atendimentos em um painel administrativo.",
-  },
-  {
-    titulo: "E-commerce de moda",
-    descricao:
-      "Projeto em desenvolvimento para uma loja de roupas, com catálogo, estoque por variação de tamanho e cor e encaminhamento de pedidos pelo WhatsApp.",
-  },
-];
+import { getServerMessages } from "@/lib/i18n/server";
 
-export default function About() {
+const experiencias = ["barberflow", "ecommerce"] as const;
+
+export default async function About() {
+  const t = (await getServerMessages()).portfolio.about;
+
   return (
     <section
       id="sobre"
@@ -24,46 +17,43 @@ export default function About() {
             id="about-title"
             className="text-4xl font-bold tracking-tight sm:text-5xl"
           >
-            Sobre mim
+            {t.title}
           </h2>
 
           <div className="mt-6 max-w-lg space-y-4 text-base leading-7 text-neutral-300 sm:text-lg sm:leading-8">
-            <p>
-              Sou formado em Análise e Desenvolvimento de Sistemas e atuo em
-              projetos de desenvolvimento web full stack.
-            </p>
-
-            <p>
-              Gosto de entender como um negócio funciona no dia a dia e usar
-              essas informações para definir as telas e as regras do sistema.
-            </p>
+            {t.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
 
         <div>
           <h3 className="text-sm font-semibold tracking-wide text-green-400">
-            Na prática
+            {t.practiceTitle}
           </h3>
 
           <ul className="mt-4 divide-y divide-neutral-800 rounded-2xl border border-neutral-800 bg-neutral-950">
-            {experiencias.map(({ titulo, descricao }) => (
-              <li key={titulo} className="px-5 py-5 sm:px-6">
-                <h4 className="text-lg font-semibold tracking-tight">
-                  {titulo}
-                </h4>
+            {experiencias.map((id) => {
+              const { title, description } = t.experiences[id];
+              return (
+                <li key={id} className="px-5 py-5 sm:px-6">
+                  <h4 className="text-lg font-semibold tracking-tight">
+                    {title}
+                  </h4>
 
-                <p className="mt-2 text-sm leading-6 text-neutral-300 sm:text-base sm:leading-7">
-                  {descricao}
-                </p>
-              </li>
-            ))}
+                  <p className="mt-2 text-sm leading-6 text-neutral-300 sm:text-base sm:leading-7">
+                    {description}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
 
           <a
             href="#projetos"
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-green-400 transition-colors hover:text-green-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400"
           >
-            Explorar projetos <span aria-hidden="true">→</span>
+            {t.exploreProjects} <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

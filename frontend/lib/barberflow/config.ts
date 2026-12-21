@@ -12,7 +12,6 @@ export const commercialContact = {
   instagram: null as string | null,
   /** Destino usado enquanto nenhum canal comercial estiver configurado. */
   fallbackHref: "/#contato",
-  fallbackLabel: "Falar pelo portfólio",
 };
 
 export const siteUrl = "https://www.kaykewilson.com.br";

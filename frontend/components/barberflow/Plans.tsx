@@ -7,8 +7,11 @@ import { trackProps } from "@/lib/analytics/events";
 import SectionViewTracker from "@/components/analytics/SectionViewTracker";
 import { cn } from "@/lib/utils";
 import { commercialModules } from "@/lib/barberflow/modules";
+import { getServerMessages } from "@/lib/i18n/server";
 
-export default function Plans() {
+export default async function Plans() {
+  const t = (await getServerMessages()).barberflow.plans;
+
   return (
     <section
       id="modulos"
@@ -23,15 +26,18 @@ export default function Plans() {
       <div className={`${sectionContainer} py-16 sm:py-20 lg:py-24`}>
         <SectionHeading
           id="plans-title"
-          eyebrow="Módulos"
-          title="Escolha o módulo ideal para a sua barbearia"
-          description="Dois módulos pensados para diferentes momentos do negócio. Entre em contato para conhecer as condições de cada um."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
           align="center"
         />
 
         <ul className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
           {commercialModules.map((module) => {
-            const href = getContactHref(module.contactMessage);
+            const text = t.modules[module.id];
+            const featureLabels: Record<string, string> = text.features;
+            const includesLabel = "includesLabel" in text ? text.includesLabel : undefined;
+            const href = getContactHref(text.contactMessage);
             return (
             <li
               key={module.id}
@@ -43,31 +49,31 @@ export default function Plans() {
             >
               {module.highlighted && (
                 <span className="absolute -top-3 left-7 rounded-full bg-(--bf-gold) px-3 py-1 text-xs font-semibold text-(--bf-black)">
-                  Gestão avançada
+                  {t.highlightBadge}
                 </span>
               )}
 
               <h3 className="text-2xl font-semibold tracking-tight text-white">{module.name}</h3>
-              <p className="mt-2 text-sm font-medium text-(--bf-gold)">{module.audience}</p>
-              <p className="mt-4 text-sm leading-6 text-(--bf-muted)">{module.description}</p>
+              <p className="mt-2 text-sm font-medium text-(--bf-gold)">{text.audience}</p>
+              <p className="mt-4 text-sm leading-6 text-(--bf-muted)">{text.description}</p>
 
               <div className="mt-7 flex-1 border-t border-(--bf-line) pt-7">
-                {module.includesLabel && (
-                  <p className="mb-4 text-sm font-semibold text-white">{module.includesLabel}</p>
+                {includesLabel && (
+                  <p className="mb-4 text-sm font-semibold text-white">{includesLabel}</p>
                 )}
                 <ul className="space-y-3">
-                  {module.features.map(({ label, status }) => (
-                    <li key={label} className="flex items-start gap-3 text-sm leading-6">
+                  {module.features.map(({ id, status }) => (
+                    <li key={id} className="flex items-start gap-3 text-sm leading-6">
                       {status === "available" ? (
                         <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-(--bf-gold)" />
                       ) : (
                         <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-neutral-500" />
                       )}
                       <span className={status === "available" ? "text-neutral-200" : "text-(--bf-muted)"}>
-                        {label}
+                        {featureLabels[id]}
                         {status === "planned" && (
                           <span className="ml-2 inline-block rounded border border-(--bf-line) px-1.5 py-px text-[11px] font-medium tracking-wide text-neutral-400 uppercase">
-                            Planejado
+                            {t.planned}
                           </span>
                         )}
                       </span>
@@ -89,7 +95,7 @@ export default function Plans() {
                 )}
                 className={cn(module.highlighted ? primaryButton : secondaryButton, "mt-8 w-full")}
               >
-                {module.ctaLabel}
+                {text.ctaLabel}
               </ContactLink>
             </li>
             );
@@ -97,8 +103,7 @@ export default function Plans() {
         </ul>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-neutral-500">
-          Itens marcados como “Planejado” fazem parte da evolução do sistema e
-          ainda não estão disponíveis.
+          {t.plannedNote}
         </p>
       </div>
     </section>

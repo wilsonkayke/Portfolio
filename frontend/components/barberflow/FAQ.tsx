@@ -1,9 +1,11 @@
 import { ChevronDown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { sectionContainer } from "./theme";
-import { faq } from "@/lib/barberflow/content";
+import { getServerMessages } from "@/lib/i18n/server";
 
-export default function FAQ() {
+export default async function FAQ() {
+  const t = (await getServerMessages()).barberflow.faq;
+
   return (
     <section aria-labelledby="faq-title" className="border-b border-(--bf-line)">
       <div
@@ -11,13 +13,13 @@ export default function FAQ() {
       >
         <SectionHeading
           id="faq-title"
-          eyebrow="Perguntas frequentes"
-          title="Dúvidas sobre o BarberFlow"
-          description="Não encontrou o que procurava? Fale com a gente na seção de contato."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <div className="divide-y divide-(--bf-line) border-y border-(--bf-line)">
-          {faq.map(({ question, answer }) => (
+          {t.items.map(({ question, answer }) => (
             <details key={question} className="group">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-medium text-white transition-colors hover:text-(--bf-gold-soft) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--bf-gold) [&::-webkit-details-marker]:hidden">
                 {question}

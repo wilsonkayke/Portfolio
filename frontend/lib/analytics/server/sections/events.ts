@@ -1,5 +1,5 @@
 import "server-only";
-import { ANALYTICS_EVENTS, ANALYTICS_EVENT_NAMES, isAnalyticsEventName } from "../../events";
+import { ANALYTICS_EVENT_NAMES, isAnalyticsEventName } from "../../events";
 import type { EventsData } from "../../types";
 import { runReports } from "../ga-client";
 import { compareRanges, dims, mets, rowsFor, type SectionContext } from "../report-utils";
@@ -26,7 +26,7 @@ export async function getEvents(ctx: SectionContext): Promise<EventsData> {
         const custom = isAnalyticsEventName(name);
         return {
           name,
-          label: custom ? ANALYTICS_EVENTS[name].label : null,
+          label: custom ? ctx.m.events[name] : null,
           custom,
           count: row?.metrics.eventCount ?? 0,
           users: row?.metrics.totalUsers ?? 0,

@@ -1,8 +1,12 @@
 import SectionHeading from "./SectionHeading";
 import { sectionContainer } from "./theme";
 import { flowSteps } from "@/lib/barberflow/content";
+import { format } from "@/lib/i18n/messages";
+import { getServerMessages } from "@/lib/i18n/server";
 
-export default function HowItWorks() {
+export default async function HowItWorks() {
+  const t = (await getServerMessages()).barberflow.howItWorks;
+
   return (
     <section
       id="como-funciona"
@@ -12,15 +16,17 @@ export default function HowItWorks() {
       <div className={`${sectionContainer} py-16 sm:py-20 lg:py-24`}>
         <SectionHeading
           id="how-title"
-          eyebrow="Como funciona"
-          title="Um fluxo simples, do agendamento à gestão"
-          description="Cada perfil tem sua própria área, conectada às demais no mesmo sistema."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <ol className="mt-12 grid gap-4 lg:grid-cols-3">
-          {flowSteps.map(({ icon: Icon, role, summary, steps }, index) => (
+          {flowSteps.map(({ id, icon: Icon }, index) => {
+            const { role, summary, steps } = t.roles[id];
+            return (
             <li
-              key={role}
+              key={id}
               className="flex flex-col rounded-xl border border-(--bf-line) bg-(--bf-black) p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
@@ -36,7 +42,7 @@ export default function HowItWorks() {
               </div>
 
               <h3 className="mt-5 text-xl font-semibold text-white">
-                <span className="sr-only">Etapa {index + 1}: </span>
+                <span className="sr-only">{format(t.stepLabel, { number: index + 1 })}</span>
                 {role}
               </h3>
               <p className="mt-2 text-sm leading-6 text-(--bf-muted)">{summary}</p>
@@ -50,7 +56,8 @@ export default function HowItWorks() {
                 ))}
               </ul>
             </li>
-          ))}
+            );
+          })}
         </ol>
       </div>
     </section>

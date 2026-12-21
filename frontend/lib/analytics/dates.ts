@@ -1,16 +1,19 @@
+import { defaultLocale, intlLocales, type Locale } from "@/lib/i18n/config";
+
 /**
  * Períodos do dashboard. Todas as datas são strings YYYY-MM-DD no fuso da
  * propriedade GA4 (America/Bahia), que é como a Data API as interpreta.
  */
 export const ANALYTICS_TIMEZONE = "America/Bahia";
 
+/** Os rótulos ficam em messages/<idioma>.json (metricas.filters.presets). */
 export const PERIOD_PRESETS = [
-  { value: "today", label: "Hoje" },
-  { value: "yesterday", label: "Ontem" },
-  { value: "7d", label: "Últimos 7 dias" },
-  { value: "30d", label: "Últimos 30 dias" },
-  { value: "90d", label: "Últimos 90 dias" },
-  { value: "custom", label: "Personalizado" },
+  { value: "today" },
+  { value: "yesterday" },
+  { value: "7d" },
+  { value: "30d" },
+  { value: "90d" },
+  { value: "custom" },
 ] as const;
 
 export type PeriodPreset = (typeof PERIOD_PRESETS)[number]["value"];
@@ -61,7 +64,10 @@ export function listDates(range: DateRange): string[] {
   return dates;
 }
 
-export type RangeResult = { ok: true; range: DateRange } | { ok: false; error: string };
+/** Códigos de erro traduzidos em metricas.filters.errors. */
+export type RangeErrorCode = "invalid_dates" | "start_after_end" | "future_end" | "before_min" | "too_long";
+
+export type RangeResult = { ok: true; range: DateRange } | { ok: false; error: RangeErrorCode };
 
 /** Converte o filtro escolhido em um intervalo. "Últimos N dias" inclui o dia de hoje. */
 export function resolveRange(
@@ -85,14 +91,14 @@ export function resolveRange(
     }
     case "custom": {
       if (!isValidDate(start) || !isValidDate(end)) {
-        return { ok: false, error: "Informe datas válidas de início e fim." };
+        return { ok: false, error: "invalid_dates" };
       }
-      if (start > end) return { ok: false, error: "A data inicial deve ser anterior à final." };
-      if (end > today) return { ok: false, error: "A data final não pode estar no futuro." };
-      if (start < MIN_DATE) return { ok: false, error: "Período anterior ao suportado pelo GA4." };
+      if (start > end) return { ok: false, error: "start_after_end" };
+      if (end > today) return { ok: false, error: "future_end" };
+      if (start < MIN_DATE) return { ok: false, error: "before_min" };
       const range = { start, end };
       if (daysBetween(range) > MAX_RANGE_DAYS) {
-        return { ok: false, error: `Selecione no máximo ${MAX_RANGE_DAYS} dias.` };
+        return { ok: false, error: "too_long" };
       }
       return { ok: true, range };
     }
@@ -106,15 +112,19 @@ export function previousRange(range: DateRange): DateRange {
   return { start: addDays(end, -(length - 1)), end };
 }
 
-export function formatDateLabel(date: string, options: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit" }): string {
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...options }).format(
+export function formatDateLabel(
+  date: string,
+  options: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit" },
+  locale: Locale = defaultLocale,
+): string {
+  return new Intl.DateTimeFormat(intlLocales[locale], { timeZone: "UTC", ...options }).format(
     new Date(`${date}T00:00:00Z`),
   );
 }
 
-export function formatRangeLabel(range: DateRange): string {
+export function formatRangeLabel(range: DateRange, locale: Locale = defaultLocale): string {
   const options: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit", year: "numeric" };
   return range.start === range.end
-    ? formatDateLabel(range.start, options)
-    : `${formatDateLabel(range.start, options)} – ${formatDateLabel(range.end, options)}`;
+    ? formatDateLabel(range.start, options, locale)
+    : `${formatDateLabel(range.start, options, locale)} – ${formatDateLabel(range.end, options, locale)}`;
 }

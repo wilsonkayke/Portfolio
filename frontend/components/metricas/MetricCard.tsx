@@ -1,7 +1,12 @@
+"use client";
+
 import type { LucideIcon } from "lucide-react";
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
-import { computeDelta, formatPercent } from "@/lib/analytics/format";
+import { computeDelta } from "@/lib/analytics/format";
 import type { MetricValue } from "@/lib/analytics/types";
+import { format as fmt } from "@/lib/i18n/messages";
+import { useMessages } from "@/components/i18n/I18nProvider";
+import { useFormatters } from "./useFormatters";
 
 type MetricCardProps = {
   label: string;
@@ -14,11 +19,13 @@ type MetricCardProps = {
 };
 
 export function DeltaBadge({ value, previous }: { value: number; previous: number | null }) {
+  const t = useMessages().metricas.common;
+  const f = useFormatters();
   if (previous === null) return null;
 
   const delta = computeDelta(value, previous);
   if (delta === null) {
-    return <span className="text-xs text-(--m-muted)">{value > 0 ? "Sem base anterior" : "Sem variação"}</span>;
+    return <span className="text-xs text-(--m-muted)">{value > 0 ? t.noPreviousBase : t.noChange}</span>;
   }
 
   const positive = delta > 0;
@@ -30,13 +37,14 @@ export function DeltaBadge({ value, previous }: { value: number; previous: numbe
     <span className={`inline-flex items-center gap-0.5 text-xs font-medium ${color}`}>
       <Icon aria-hidden="true" className="size-3.5" />
       {positive ? "+" : ""}
-      {formatPercent(delta)}
-      <span className="sr-only"> em relação ao período anterior</span>
+      {f.percent(delta)}
+      <span className="sr-only">{t.vsPrevious}</span>
     </span>
   );
 }
 
 export default function MetricCard({ label, metric, format, icon: Icon, tone = "blue", hint }: MetricCardProps) {
+  const t = useMessages().metricas.common;
   return (
     <div className="flex min-w-0 flex-col rounded-xl border border-(--m-line) bg-(--m-surface) p-4">
       <div className="flex items-center justify-between gap-2">
@@ -54,7 +62,7 @@ export default function MetricCard({ label, metric, format, icon: Icon, tone = "
       <div className="mt-1.5 flex min-h-5 flex-wrap items-center gap-x-2">
         <DeltaBadge value={metric.value} previous={metric.previous} />
         {metric.previous !== null && (
-          <span className="text-xs text-neutral-500">antes: {format(metric.previous)}</span>
+          <span className="text-xs text-neutral-500">{fmt(t.before, { value: format(metric.previous) })}</span>
         )}
       </div>
       {hint && <p className="mt-2 text-xs leading-5 text-neutral-500">{hint}</p>}

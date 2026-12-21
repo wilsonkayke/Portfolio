@@ -57,7 +57,7 @@ export async function getProjects(ctx: SectionContext): Promise<ProjectsData> {
     const activeUsers = page?.metrics.activeUsers ?? 0;
     return {
       slug: project.slug,
-      name: project.name,
+      name: ctx.m.projects[project.slug],
       pagePath: project.pagePath,
       views: project.pagePath ? (page?.metrics.screenPageViews ?? 0) : null,
       users: project.pagePath ? (page?.metrics.totalUsers ?? 0) : null,

@@ -18,12 +18,10 @@ import {
   type ScreenshotGroup,
 } from "@/lib/barberflow/content";
 import { trackProps } from "@/lib/analytics/events";
+import { useMessages } from "@/components/i18n/I18nProvider";
+import { format, plural } from "@/lib/i18n/messages";
 
-const groups: { name: ScreenshotGroup; label: string }[] = [
-  { name: "Cliente", label: "Telas do cliente" },
-  { name: "Barbeiro", label: "Tela do barbeiro" },
-  { name: "Administrador", label: "Telas administrativas" },
-];
+const groups: ScreenshotGroup[] = ["Cliente", "Barbeiro", "Administrador"];
 
 const imageSrc = (file: string) => `${screenshotBasePath}/${file}`;
 
@@ -31,8 +29,10 @@ const iconButton = `grid size-11 place-items-center rounded-full border border-(
 
 export default function Screenshots() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const t = useMessages().barberflow.screenshots;
   const total = screenshots.length;
-  const active = activeIndex === null ? null : screenshots[activeIndex];
+  const activeShot = activeIndex === null ? null : screenshots[activeIndex];
+  const active = activeShot && { ...activeShot, ...t.items[activeShot.file], group: t.groups[activeShot.group].name };
 
   const go = (step: number) =>
     setActiveIndex((current) =>
@@ -44,15 +44,16 @@ export default function Screenshots() {
       <div className={`${sectionContainer} py-16 sm:py-20 lg:py-24`}>
         <SectionHeading
           id="screenshots-title"
-          eyebrow="Demonstração do sistema"
-          title="Conheça as telas do BarberFlow"
-          description="Imagens reais do sistema, organizadas pela jornada de cada perfil. Selecione uma tela para ampliá-la."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <div className="mt-12 space-y-14">
-          {groups.map(({ name, label }) => {
+          {groups.map((name) => {
+            const label = t.groups[name].label;
             const items = screenshots
-              .map((shot, index) => ({ shot, index }))
+              .map((shot, index) => ({ shot: { ...shot, ...t.items[shot.file] }, index }))
               .filter(({ shot }) => shot.group === name);
 
             return (
@@ -60,7 +61,7 @@ export default function Screenshots() {
                 <div className="flex items-baseline justify-between gap-4 border-b border-(--bf-line) pb-3">
                   <h3 className="text-lg font-semibold text-white">{label}</h3>
                   <span className="text-sm text-neutral-500">
-                    {items.length} {items.length === 1 ? "tela" : "telas"}
+                    {plural(t.screenCount, items.length)}
                   </span>
                 </div>
 
@@ -82,7 +83,7 @@ export default function Screenshots() {
                           screenshot_name: shot.file.replace(/\.png$/, ""),
                           button_location: "gallery",
                         })}
-                        aria-label={`Ampliar tela: ${shot.title}`}
+                        aria-label={format(t.enlarge, { title: shot.title })}
                         className={`group block w-full overflow-hidden rounded-xl border border-(--bf-line) bg-(--bf-graphite) text-left transition-colors hover:border-(--bf-gold)/50 ${focusRing}`}
                       >
                         <span className="relative block aspect-[1919/910] overflow-hidden bg-(--bf-black)">
@@ -137,7 +138,7 @@ export default function Screenshots() {
               <div className="flex items-start justify-between gap-4 px-4 py-4 sm:px-8">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold tracking-[0.2em] text-(--bf-gold) uppercase">
-                    {active.group} · {activeIndex + 1} de {total}
+                    {active.group} · {format(t.position, { current: activeIndex + 1, total })}
                   </p>
                   <DialogTitle className="mt-2 text-lg font-semibold text-white">
                     {active.title}
@@ -146,7 +147,7 @@ export default function Screenshots() {
                     {active.description}
                   </DialogDescription>
                 </div>
-                <DialogClose aria-label="Fechar visualização" className={iconButton}>
+                <DialogClose aria-label={t.close} className={iconButton}>
                   <X className="size-5" />
                 </DialogClose>
               </div>
@@ -168,7 +169,7 @@ export default function Screenshots() {
                 <button
                   type="button"
                   onClick={() => go(-1)}
-                  aria-label="Tela anterior"
+                  aria-label={t.previous}
                   className={iconButton}
                 >
                   <ChevronLeft className="size-5" />
@@ -179,7 +180,7 @@ export default function Screenshots() {
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  aria-label="Próxima tela"
+                  aria-label={t.next}
                   className={iconButton}
                 >
                   <ChevronRight className="size-5" />

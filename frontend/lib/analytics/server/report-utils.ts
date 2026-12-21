@@ -2,11 +2,14 @@ import "server-only";
 import { listDates, type DateRange } from "../dates";
 import type { MetricValue } from "../types";
 import { GaError, type GaReportRequest, type GaRow } from "./ga-client";
+import { format, type Messages } from "@/lib/i18n/messages";
 
 export type SectionContext = {
   range: DateRange;
   previous: DateRange | null;
   warnings: string[];
+  /** Textos gerados pelo servidor, no idioma da requisição. */
+  m: Messages["metricas"]["data"];
 };
 
 export const dims = (...names: string[]) => names.map((name) => ({ name }));
@@ -89,7 +92,7 @@ export async function withCustomDimension<T>(
     return await run();
   } catch (error) {
     if (error instanceof GaError && error.kind === "custom_dimension") {
-      const warning = `Cadastre a dimensão personalizada “${parameter}” no GA4 para ver estes dados.`;
+      const warning = format(ctx.m.customDimensionWarning, { parameter });
       if (!ctx.warnings.includes(warning)) ctx.warnings.push(warning);
       return null;
     }

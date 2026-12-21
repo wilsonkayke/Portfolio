@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
+import I18nProvider from "@/components/i18n/I18nProvider";
+import { getLocale, getServerMessages } from "@/lib/i18n/server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,27 +15,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Kayke Wilson",
-  description: "Portfolio pessoal de Kayke Wilson, desenvolvedor web e entusiasta de tecnologia.",
-  icons: {
-    icon: "/assets/icons/icon_kw1.png",
-  }
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { meta } = await getServerMessages();
+  return {
+    title: meta.home.title,
+    description: meta.home.description,
+    icons: {
+      icon: "/assets/icons/icon_kw1.png",
+    },
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
     <html
-      lang="pt-br"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
-        <AnalyticsProvider />
+        <I18nProvider locale={locale}>
+          {children}
+          <AnalyticsProvider />
+        </I18nProvider>
       </body>
     </html>
   );

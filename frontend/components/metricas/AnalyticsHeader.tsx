@@ -7,6 +7,8 @@ import { formatRangeLabel } from "@/lib/analytics/dates";
 import DateRangeFilter from "./DateRangeFilter";
 import { findNavItem } from "./navigation";
 import { useDashboardFilters } from "./useDashboardFilters";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
 
 /** Título da seção, filtros e informações sobre o período consultado. */
 export default function AnalyticsHeader() {
@@ -14,12 +16,15 @@ export default function AnalyticsHeader() {
   const item = findNavItem(pathname);
   const filters = useDashboardFilters();
   const result = resolveRange(filters.preset, filters.start, filters.end);
+  const { locale, messages } = useI18n();
+  const nav = messages.metricas.nav[item.key];
+  const t = messages.metricas.header;
 
   return (
     <header className="space-y-5 border-b border-(--m-line) pb-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">{item.label}</h1>
-        <p className="mt-1 text-sm text-(--m-muted)">{item.description}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-white">{nav.label}</h1>
+        <p className="mt-1 text-sm text-(--m-muted)">{nav.description}</p>
       </div>
 
       <DateRangeFilter />
@@ -29,17 +34,17 @@ export default function AnalyticsHeader() {
         {result.ok ? (
           <>
             <span>
-              Período: <span className="text-neutral-300">{formatRangeLabel(result.range)}</span>
+              {t.period} <span className="text-neutral-300">{formatRangeLabel(result.range, locale)}</span>
             </span>
             {filters.compare && (
-              <span>· comparado a {formatRangeLabel(previousRange(result.range))}</span>
+              <span>{format(t.comparedTo, { range: formatRangeLabel(previousRange(result.range), locale) })}</span>
             )}
           </>
         ) : (
-          <span>Período inválido</span>
+          <span>{t.invalidPeriod}</span>
         )}
         <span>
-          · fuso {ANALYTICS_TIMEZONE} · os dados do GA4 podem levar de algumas horas até 48 h para serem processados
+          {format(t.timezoneNote, { timezone: ANALYTICS_TIMEZONE })}
         </span>
       </p>
     </header>

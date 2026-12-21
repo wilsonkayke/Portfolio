@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DASHBOARD_PATH, LOGIN_PATH, SESSION_COOKIE } from "@/lib/auth/config";
 import { verifySessionToken } from "@/lib/auth/token";
+import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/config";
+import { getMessages } from "@/lib/i18n/messages";
 
 /**
  * Protege a área administrativa. As páginas e a API também validam a sessão;
@@ -15,7 +17,13 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/api/metricas")) {
     response = session
       ? NextResponse.next()
-      : NextResponse.json({ status: "unauthorized", message: "Sessão inválida ou expirada." }, { status: 401 });
+      : NextResponse.json(
+          {
+            status: "unauthorized",
+            message: getMessages(resolveLocale(request.cookies.get(LOCALE_COOKIE)?.value)).metricas.api.unauthorized,
+          },
+          { status: 401 },
+        );
   } else if (pathname === LOGIN_PATH) {
     response = session
       ? NextResponse.redirect(new URL(DASHBOARD_PATH, request.url))

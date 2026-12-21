@@ -1,0 +1,841 @@
+{
+  "meta": {
+    "home": {
+      "title": "Kayke Wilson",
+      "description": "Portafolio personal de Kayke Wilson, desarrollador web y apasionado por la tecnología."
+    },
+    "privacy": {
+      "title": "Política de privacidad | Kayke Wilson",
+      "description": "Cómo el sitio kaykewilson.com.br recopila y utiliza métricas de uso."
+    },
+    "barberflow": {
+      "title": "BarberFlow | Sistema de reservas y fila para barberías",
+      "description": "Organiza las reservas, la fila de espera y los servicios de tu barbería en un único sistema web. Conoce los módulos BarberFlow Plus y Premium y solicita una demostración.",
+      "ogImageAlt": "Panel administrativo de BarberFlow",
+      "keywords": [
+        "BarberFlow",
+        "sistema para barberías",
+        "reservas en línea barbería",
+        "fila de espera digital",
+        "gestión de barbería",
+        "panel del barbero"
+      ]
+    },
+    "metricas": {
+      "title": "Métricas | Área administrativa"
+    }
+  },
+  "common": {
+    "opensInNewTab": "(se abre en una pestaña nueva)"
+  },
+  "languageSwitcher": {
+    "label": "Idioma",
+    "names": {
+      "pt-BR": "Português",
+      "es": "Español"
+    },
+    "short": {
+      "pt-BR": "PT",
+      "es": "ES"
+    }
+  },
+  "portfolio": {
+    "nav": {
+      "ariaLabel": "Navegación principal",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "links": {
+        "home": "Inicio",
+        "about": "Sobre mí",
+        "skills": "Habilidades",
+        "projects": "Proyectos",
+        "education": "Formación",
+        "contact": "Contacto"
+      }
+    },
+    "hero": {
+      "role": "Desarrollador Full Stack Junior",
+      "description": "Desarrollo aplicaciones web completas, desde la interfaz hasta la API y la base de datos.",
+      "viewProjects": "Ver proyectos",
+      "contactMe": "Contáctame",
+      "photoAlt": "Retrato de Kayke Wilson"
+    },
+    "about": {
+      "title": "Sobre mí",
+      "paragraphs": [
+        "Soy graduado en Análisis y Desarrollo de Sistemas y trabajo en proyectos de desarrollo web full stack.",
+        "Me gusta entender cómo funciona un negocio en el día a día y usar esa información para definir las pantallas y las reglas del sistema."
+      ],
+      "practiceTitle": "En la práctica",
+      "experiences": {
+        "barberflow": {
+          "title": "BarberFlow",
+          "description": "Sistema de reservas y fila digital para barberías. El cliente sigue su posición en la fila y la barbería gestiona los servicios desde un panel administrativo."
+        },
+        "ecommerce": {
+          "title": "E-commerce de moda",
+          "description": "Proyecto en desarrollo para una tienda de ropa, con catálogo, inventario por variación de talla y color, y envío de pedidos por WhatsApp."
+        }
+      },
+      "exploreProjects": "Explorar proyectos"
+    },
+    "skills": {
+      "title": "Tecnologías y herramientas",
+      "technologiesOf": "Tecnologías de {name}",
+      "groups": {
+        "frontend": {
+          "title": "Frontend",
+          "description": "Interfaces responsivas e interactivas."
+        },
+        "backend": {
+          "title": "Backend",
+          "description": "APIs, reglas de negocio y autenticación."
+        },
+        "database": {
+          "title": "Bases de datos",
+          "description": "Modelado y persistencia de datos relacionales y documentales."
+        },
+        "tools": {
+          "title": "Herramientas",
+          "description": "Control de versiones, desarrollo y documentación de APIs."
+        }
+      }
+    },
+    "projects": {
+      "title": "Proyectos",
+      "inProgress": "En desarrollo",
+      "technologiesOf": "Tecnologías de {name}",
+      "open": "Abrir proyecto",
+      "openAria": "Abrir {name}",
+      "code": "Código en GitHub",
+      "codeAria": "Ver el código de {name} en GitHub",
+      "items": {
+        "barberflow": {
+          "title": "BarberFlow",
+          "description": "Sistema de reservas y fila digital para barberías. El cliente reserva un horario y sigue su posición en la fila. Desde el panel administrativo, el equipo llama al siguiente cliente y finaliza el servicio."
+        },
+        "loja-roupas": {
+          "title": "Tienda de Ropa",
+          "description": "Catálogo en línea para una tienda de ropa. El cliente recorre las prendas, consulta fotos y descripciones, y puede continuar por WhatsApp para hacer su pedido.",
+          "inProgress": "Pagos en línea y panel administrativo."
+        }
+      }
+    },
+    "education": {
+      "title": "Formación académica",
+      "course": "Análisis y Desarrollo de Sistemas",
+      "completedIn": "Finalizado en",
+      "institution": "Centro Universitário Nobre de Feira de Santana (UNIFAN)",
+      "thesisTitle": "Trabajo de fin de carrera",
+      "thesisDescription": "Desarrollé y presenté BarberFlow, un sistema web que reúne la reserva de horarios, el seguimiento de la fila por parte del cliente y la gestión de los servicios por parte de la barbería."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Estoy abierto a oportunidades como desarrollador full stack junior y a proyectos freelance de desarrollo web.",
+      "sendEmail": "Enviar correo",
+      "downloadResume": "Descargar currículum (PDF)",
+      "links": {
+        "whatsapp": "Conversar sobre un proyecto",
+        "github": "Ver mis repositorios"
+      }
+    },
+    "footer": {
+      "role": "Desarrollador Web",
+      "rights": "Todos los derechos reservados.",
+      "privacy": "Privacidad"
+    }
+  },
+  "barberflow": {
+    "nav": {
+      "ariaLabel": "Navegación de BarberFlow",
+      "footerAriaLabel": "Navegación del pie de página",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "requestDemo": "Solicitar demostración",
+      "links": {
+        "inicio": "Inicio",
+        "funcionalidades": "Funcionalidades",
+        "como-funciona": "Cómo funciona",
+        "modulos": "Módulos",
+        "contato": "Contacto"
+      }
+    },
+    "hero": {
+      "eyebrow": "Sistema de gestión para barberías",
+      "titleStart": "Tú te encargas de los cortes.",
+      "titleHighlight": "Nosotros organizamos tu barbería.",
+      "description": "BarberFlow reúne reservas en línea, fila de espera y control de los servicios en un único sistema, para que clientes, barberos y administración trabajen en sintonía.",
+      "modulesCta": "Conoce nuestros módulos",
+      "demoCta": "Solicitar demostración",
+      "highlightsLabel": "Destacados",
+      "highlights": ["Reservas en línea", "Fila digital", "Panel administrativo"],
+      "imageAlt": "Panel administrativo de BarberFlow con indicadores del día y lista de reservas"
+    },
+    "problems": {
+      "eyebrow": "Problemas y soluciones",
+      "title": "La rutina de la barbería no tiene por qué ser improvisada",
+      "description": "Situaciones comunes del día a día y cómo BarberFlow ayuda a resolverlas con los recursos que el sistema ya ofrece.",
+      "solutionLabel": "Cómo ayuda BarberFlow: ",
+      "items": {
+        "scheduling": {
+          "problem": "Reservas desorganizadas",
+          "description": "Horarios anotados en papel, en conversaciones y en la memoria del equipo.",
+          "solution": "El cliente reserva desde el sistema eligiendo fecha, servicio, barbero y horario. Todo queda registrado en un solo lugar."
+        },
+        "conflicts": {
+          "problem": "Choques de horarios",
+          "description": "Dos clientes agendados a la misma hora con el mismo barbero.",
+          "solution": "Solo se ofrecen horarios disponibles, y el sistema valida la reserva para impedir citas duplicadas."
+        },
+        "queue": {
+          "problem": "Dificultad para gestionar la fila",
+          "description": "Nadie sabe con certeza quién sigue ni cuánto falta.",
+          "solution": "La fila se organiza automáticamente. El cliente sigue su posición y cuántas personas tiene adelante."
+        },
+        "messages": {
+          "problem": "Exceso de mensajes manuales",
+          "description": "Tiempo perdido confirmando horarios y avisando a los clientes uno por uno.",
+          "solution": "El barbero llama al siguiente cliente desde el panel y el cliente ve en el sistema que fue llamado, sin intercambiar mensajes."
+        },
+        "control": {
+          "problem": "Falta de control sobre los servicios",
+          "description": "Sin historial, es difícil saber qué se hizo y qué se canceló.",
+          "solution": "Cada servicio se finaliza y se registra, con historial de servicios, cancelaciones e indicadores en el panel administrativo."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Funcionalidades",
+      "title": "Todo lo que la operación necesita, en un solo sistema",
+      "description": "Desde la reserva hecha por el cliente hasta la gestión del día por parte del administrador.",
+      "items": {
+        "booking": {
+          "title": "Reservas en línea",
+          "description": "El cliente elige fecha, servicio, barbero y un horario disponible, con confirmación inmediata."
+        },
+        "queue": {
+          "title": "Gestión de fila",
+          "description": "Fila digital con posición actualizada y cantidad de personas por delante de cada cliente."
+        },
+        "barber": {
+          "title": "Panel del barbero",
+          "description": "Lista de los próximos clientes, filtro por fecha y llamada al siguiente servicio con un clic."
+        },
+        "clients": {
+          "title": "Gestión de clientes",
+          "description": "Cuentas individuales con acceso a la propia reserva y al historial de servicios."
+        },
+        "services": {
+          "title": "Gestión de servicios",
+          "description": "Servicios disponibles para elegir al reservar y registro de los servicios realizados por fecha."
+        },
+        "admin": {
+          "title": "Panel administrativo",
+          "description": "Vista del día con fila, servicios, ausencias y facturación, además de reportes por período."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Cómo funciona",
+      "title": "Un flujo simple, de la reserva a la gestión",
+      "description": "Cada perfil tiene su propia área, conectada con las demás en el mismo sistema.",
+      "stepLabel": "Paso {number}: ",
+      "roles": {
+        "client": {
+          "role": "Cliente",
+          "summary": "Reserva y sigue su turno sin necesidad de llamar ni enviar mensajes.",
+          "steps": [
+            "Crea su cuenta e ingresa al sistema.",
+            "Elige servicio, barbero y un horario disponible.",
+            "Sigue su posición en la fila.",
+            "Ve en el sistema cuándo lo llaman para ser atendido."
+          ]
+        },
+        "barber": {
+          "role": "Barbero",
+          "summary": "Se enfoca en atender con la fila organizada frente a él.",
+          "steps": [
+            "Consulta los próximos clientes del día.",
+            "Filtra las reservas por fecha.",
+            "Llama al siguiente cliente desde el panel."
+          ]
+        },
+        "admin": {
+          "role": "Administrador",
+          "summary": "Supervisa la operación y el desempeño de la barbería.",
+          "steps": [
+            "Sigue la fila y los servicios del día.",
+            "Consulta la agenda por fecha.",
+            "Analiza la facturación, los servicios finalizados y las cancelaciones."
+          ]
+        }
+      }
+    },
+    "screenshots": {
+      "eyebrow": "Demostración del sistema",
+      "title": "Conoce las pantallas de BarberFlow",
+      "description": "Imágenes reales del sistema, organizadas según el recorrido de cada perfil. Selecciona una pantalla para ampliarla.",
+      "screenCount": {
+        "one": "{count} pantalla",
+        "other": "{count} pantallas"
+      },
+      "enlarge": "Ampliar pantalla: {title}",
+      "position": "{current} de {total}",
+      "close": "Cerrar vista",
+      "previous": "Pantalla anterior",
+      "next": "Pantalla siguiente",
+      "groups": {
+        "Cliente": { "name": "Cliente", "label": "Pantallas del cliente" },
+        "Barbeiro": { "name": "Barbero", "label": "Pantalla del barbero" },
+        "Administrador": { "name": "Administrador", "label": "Pantallas administrativas" }
+      },
+      "items": {
+        "BarberFlowLogin.png": {
+          "title": "Acceso a la plataforma",
+          "description": "El cliente ingresa con correo y contraseña, con opción de recuperar la contraseña.",
+          "alt": "Pantalla de inicio de sesión de BarberFlow con campos de correo y contraseña"
+        },
+        "BarberFlowAgenda.png": {
+          "title": "Reserva de servicios",
+          "description": "Elección de fecha, servicio, barbero y uno de los horarios disponibles.",
+          "alt": "Formulario de reserva con selección de servicio, barbero y horarios disponibles"
+        },
+        "BarberFlowFila.png": {
+          "title": "Seguimiento de la fila",
+          "description": "Detalles de la reserva, posición en la fila y personas por delante.",
+          "alt": "Pantalla del cliente con detalles de la reserva y posición en la fila"
+        },
+        "BarberFlowRelatorio.png": {
+          "title": "Historial del cliente",
+          "description": "Servicios, cancelaciones, total invertido y servicios más utilizados.",
+          "alt": "Reporte del cliente con total gastado e historial de servicios utilizados"
+        },
+        "BarberFlowBarbeiro.png": {
+          "title": "Panel del barbero",
+          "description": "Próximos clientes, filtro por fecha y llamada al siguiente servicio.",
+          "alt": "Panel del barbero con lista de espera y botón para llamar al siguiente cliente"
+        },
+        "BarberFlowAdmin.png": {
+          "title": "Vista general de la operación",
+          "description": "Fila, servicios del día, ausencias y facturación en un solo panel.",
+          "alt": "Dashboard administrativo con indicadores del día y lista de reservas"
+        },
+        "BarberFlowAdmin2.png": {
+          "title": "Agenda por fecha",
+          "description": "Accesos rápidos a hoy, mañana y calendario para consultar las reservas.",
+          "alt": "Calendario del panel administrativo abierto y mensaje de que no hay reservas pendientes"
+        },
+        "BarberFlowAdminRelatório.png": {
+          "title": "Indicadores administrativos",
+          "description": "Facturación diaria, semanal, mensual y acumulada, con filtros por período.",
+          "alt": "Reporte administrativo con indicadores financieros y campos de filtro por fecha"
+        },
+        "BarberFlowAdminRelatório2.png": {
+          "title": "Historial de servicios",
+          "description": "Servicios registrados por fecha, con finalizaciones y cancelaciones.",
+          "alt": "Tabla de historial con fechas, servicios, finalizaciones y cancelaciones"
+        }
+      }
+    },
+    "plans": {
+      "eyebrow": "Módulos",
+      "title": "Elige el módulo ideal para tu barbería",
+      "description": "Dos módulos pensados para distintas etapas del negocio. Contáctanos para conocer las condiciones de cada uno.",
+      "highlightBadge": "Gestión avanzada",
+      "planned": "Planificado",
+      "plannedNote": "Los elementos marcados como “Planificado” forman parte de la evolución del sistema y aún no están disponibles.",
+      "modules": {
+        "plus": {
+          "audience": "Para barberías pequeñas",
+          "description": "Lo esencial para organizar la rutina: agenda, fila y servicios en un solo lugar.",
+          "ctaLabel": "Quiero saber sobre el Plus",
+          "contactMessage": "¡Hola! Me gustaría recibir más información sobre BarberFlow Plus.",
+          "features": {
+            "scheduling": "Organización de las reservas",
+            "queue": "Gestión de la fila de espera",
+            "barberPanel": "Panel del barbero para llamar a los clientes",
+            "services": "Control de los servicios",
+            "operations": "Gestión operativa desde el panel administrativo"
+          }
+        },
+        "premium": {
+          "audience": "Para barberías que necesitan más control y automatización",
+          "description": "Una propuesta de gestión avanzada, con más visibilidad sobre la operación y recursos de automatización.",
+          "includesLabel": "Todo lo del Plus, y además:",
+          "ctaLabel": "Quiero saber sobre el Premium",
+          "contactMessage": "¡Hola! Me gustaría recibir más información sobre BarberFlow Premium.",
+          "features": {
+            "revenue": "Indicadores de facturación y servicios",
+            "history": "Historial de servicios por período",
+            "reports": "Reportes de gestión detallados",
+            "notifications": "Notificaciones automáticas a los clientes",
+            "automation": "Automatización de la rutina de atención"
+          }
+        }
+      }
+    },
+    "differentials": {
+      "eyebrow": "Diferenciales",
+      "title": "Hecho para crecer junto con tu barbería",
+      "items": {
+        "responsive": {
+          "title": "Sistema web responsivo",
+          "description": "Interfaz que se adapta a cualquier tamaño de pantalla, sin instalar aplicaciones."
+        },
+        "devices": {
+          "title": "Computadora, tablet y celular",
+          "description": "Cliente, barbero y administrador acceden desde donde estén, a través del navegador."
+        },
+        "customization": {
+          "title": "Posibilidad de personalización",
+          "description": "Ajustes evaluados según la realidad y la rutina de cada barbería."
+        },
+        "deployment": {
+          "title": "Implementación individual",
+          "description": "Cada barbería recibe su propia implementación del sistema."
+        },
+        "evolution": {
+          "title": "Evolución continua",
+          "description": "BarberFlow sigue en desarrollo, con mejoras y nuevas funciones."
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "Dudas sobre BarberFlow",
+      "description": "¿No encontraste lo que buscabas? Escríbenos en la sección de contacto.",
+      "items": [
+        {
+          "question": "¿Cómo funciona BarberFlow?",
+          "answer": "El cliente reserva desde el sistema eligiendo servicio, barbero y horario, y sigue su posición en la fila. El barbero llama al siguiente cliente desde su panel, y el administrador supervisa la operación, la agenda y los indicadores desde el panel administrativo."
+        },
+        {
+          "question": "¿Necesito instalar algún programa o aplicación?",
+          "answer": "No. BarberFlow es un sistema web al que se accede desde el navegador de la computadora, la tablet o el celular."
+        },
+        {
+          "question": "¿Dónde está alojado el sistema?",
+          "answer": "El sistema funciona en la nube y se accede por internet. Los detalles de alojamiento se definen durante la implementación en cada barbería."
+        },
+        {
+          "question": "¿Es posible personalizar el sistema para mi barbería?",
+          "answer": "Sí, existe la posibilidad de personalización. Las necesidades se evalúan de forma individual durante el contacto comercial."
+        },
+        {
+          "question": "¿Cómo funciona el soporte?",
+          "answer": "El formato de soporte se presenta durante el contacto comercial, según el módulo y la implementación elegidos."
+        },
+        {
+          "question": "¿Cómo puedo contratarlo?",
+          "answer": "Solicita una demostración o una cotización en la sección de contacto. Las condiciones de contratación se presentan de forma individual para cada barbería."
+        },
+        {
+          "question": "¿Cuál es la diferencia entre el Plus y el Premium?",
+          "answer": "El Plus reúne lo esencial para organizar reservas, fila y servicios. El Premium está pensado para barberías que necesitan más control y automatización, e incluye recursos de reportes y automatización, algunos de ellos aún en planificación."
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "Contacto comercial",
+      "title": "¿Organizamos tu barbería?",
+      "description": "Solicita una demostración o una cotización. Los precios y las condiciones se presentan de forma individual para cada barbería.",
+      "generalMessage": "¡Hola! Me gustaría saber más sobre BarberFlow.",
+      "requests": {
+        "demo": {
+          "title": "Solicitar demostración",
+          "description": "Ve BarberFlow en funcionamiento y descubre cómo se adapta a la rutina de tu barbería.",
+          "cta": "Quiero una demostración",
+          "message": "¡Hola! Me gustaría agendar una demostración de BarberFlow."
+        },
+        "quote": {
+          "title": "Solicitar cotización",
+          "description": "Cuéntanos un poco sobre tu barbería y recibe una propuesta según el módulo ideal.",
+          "cta": "Quiero una cotización",
+          "message": "¡Hola! Me gustaría solicitar una cotización de BarberFlow para mi barbería."
+        }
+      },
+      "whatsappLabel": "WhatsApp comercial",
+      "instagramLabel": "Instagram @{user}",
+      "channelsIntro": "Contáctanos también por nuestros canales:",
+      "directContact": "La atención comercial la realiza directamente el desarrollador de BarberFlow, Kayke Wilson.",
+      "fallbackLabel": "Contactar por el portafolio"
+    },
+    "footer": {
+      "tagline": "Reservas, fila de espera y servicios organizados en un solo sistema.",
+      "developedBy": "Desarrollado por",
+      "privacy": "Privacidad",
+      "portfolio": "Ver portafolio profesional"
+    }
+  },
+  "consent": {
+    "ariaLabel": "Preferencias de privacidad",
+    "title": "Métricas de uso",
+    "body": "Con tu autorización, usamos Google Analytics para entender, de forma agregada, cómo se utiliza el sitio. No recopilamos nombre, teléfono, correo electrónico ni datos de formularios.",
+    "privacyLink": "Política de privacidad",
+    "current": "Preferencia actual: {value}.",
+    "granted": "aceptada",
+    "denied": "rechazada",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "preferences": "Preferencias de cookies"
+  },
+  "privacy": {
+    "back": "Volver al portafolio",
+    "title": "Política de privacidad",
+    "updatedAt": "Actualizada el {date}.",
+    "sections": [
+      {
+        "title": "Herramientas utilizadas",
+        "paragraphs": [
+          "Vercel Analytics: mide las visitas de forma agregada, sin cookies y sin identificar a los visitantes. Funciona independientemente de la elección en el aviso de métricas, porque no almacena información en tu navegador.",
+          "Google Analytics 4: solo se carga después de que haces clic en “Aceptar” en el aviso de métricas. Mientras no elijas una opción, o si la rechazas, el script de Google Analytics no se carga y no se envía ningún dato a Google."
+        ]
+      },
+      {
+        "title": "Qué datos registra Google Analytics",
+        "paragraphs": [
+          "Con tu consentimiento, se registran las páginas visitadas, el tiempo de interacción, el tipo de dispositivo, el navegador, el sistema operativo, el origen del acceso (por ejemplo, Instagram, Google, acceso directo o parámetros de campaña utm_*), la ubicación aproximada a nivel de país, estado o ciudad, y los clics en botones y enlaces del sitio, como “Abrir proyecto”, “Descargar currículum” o “Solicitar demostración”.",
+          "Google estima la ubicación aproximada a partir de la conexión; no se recopila la ubicación precisa. Las señales de Google y la personalización de anuncios están desactivadas en la configuración."
+        ]
+      },
+      {
+        "title": "Qué no se recopila",
+        "paragraphs": [
+          "No recopilamos nombre, teléfono, correo electrónico, contenido de mensajes ni datos de formularios. Los clics en enlaces de WhatsApp, Instagram o correo electrónico solo registran que el clic ocurrió, no el envío de mensajes ni el resultado del contacto."
+        ]
+      },
+      {
+        "title": "Para qué se usan las métricas",
+        "paragraphs": [
+          "Los datos se analizan de forma agregada para entender qué proyectos y contenidos generan más interés, qué canales atraen visitantes y cómo mejorar el portafolio y la presentación de BarberFlow. Los reportes pueden tener demoras de procesamiento y no identifican a los visitantes de forma individual."
+        ]
+      },
+      {
+        "title": "Cookies y revocación del consentimiento",
+        "paragraphs": [
+          "Tu elección queda guardada en la cookie kw_analytics_consent durante 180 días. Al aceptar, Google Analytics crea las cookies _ga y _ga_<ID> para diferenciar las visitas. La preferencia de idioma se guarda en la cookie kw_locale, que solo se usa para mostrar el sitio en el idioma elegido.",
+          "Si rechazas o revocas el consentimiento después de haberlo aceptado, el envío de datos a Google Analytics se interrumpe de inmediato en la página abierta y se eliminan las cookies _ga existentes en este sitio. Los datos enviados antes de la revocación permanecen en Google Analytics, de forma agregada, durante el período de retención configurado en la propiedad, y Google los trata como proveedor del servicio."
+        ]
+      }
+    ],
+    "changeTitle": "Cambiar tu preferencia",
+    "changeDescription": "Puedes aceptar o rechazar las métricas de Google Analytics en cualquier momento."
+  },
+  "metricas": {
+    "login": {
+      "subtitle": "Acceso restringido al administrador.",
+      "notConfigured": "Configura ADMIN_USERNAME, ADMIN_PASSWORD_HASH y AUTH_SECRET para habilitar el acceso.",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "submit": "Ingresar",
+      "errors": {
+        "notConfigured": "La autenticación aún no se ha configurado en el servidor.",
+        "rateLimited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+        "invalid": "Usuario o contraseña incorrectos."
+      }
+    },
+    "sidebar": {
+      "sectionsLabel": "Secciones del dashboard",
+      "drawerLabel": "Navegación del dashboard",
+      "openNav": "Abrir navegación",
+      "closeNav": "Cerrar navegación",
+      "logout": "Cerrar sesión"
+    },
+    "nav": {
+      "overview": {
+        "label": "Vista general",
+        "description": "Visitantes, sesiones e interacción del portafolio."
+      },
+      "projects": {
+        "label": "Proyectos",
+        "description": "Interés y accesos a cada proyecto del portafolio."
+      },
+      "barberflow": {
+        "label": "BarberFlow",
+        "description": "Desempeño comercial de la landing page de BarberFlow."
+      },
+      "professional": {
+        "label": "Desempeño profesional",
+        "description": "Currículum, GitHub, WhatsApp, correo y otros contactos profesionales."
+      },
+      "audience": {
+        "label": "Audiencia",
+        "description": "Dispositivos, tecnologías, ubicación aproximada y horarios."
+      },
+      "acquisition": {
+        "label": "Adquisición de tráfico",
+        "description": "Orígenes de los visitantes y campañas UTM."
+      },
+      "events": {
+        "label": "Eventos",
+        "description": "Todos los eventos registrados en el período."
+      }
+    },
+    "header": {
+      "period": "Período:",
+      "comparedTo": "· comparado con {range}",
+      "invalidPeriod": "Período inválido",
+      "timezoneNote": "· zona horaria {timezone} · los datos de GA4 pueden tardar desde unas horas hasta 48 h en procesarse"
+    },
+    "filters": {
+      "periodLabel": "Período",
+      "customLabel": "Período personalizado",
+      "compare": "Comparar con el período anterior",
+      "start": "Inicio",
+      "end": "Fin",
+      "apply": "Aplicar",
+      "presets": {
+        "today": "Hoy",
+        "yesterday": "Ayer",
+        "7d": "Últimos 7 días",
+        "30d": "Últimos 30 días",
+        "90d": "Últimos 90 días",
+        "custom": "Personalizado"
+      },
+      "errors": {
+        "invalid_dates": "Ingresa fechas de inicio y fin válidas.",
+        "start_after_end": "La fecha inicial debe ser anterior a la final.",
+        "future_end": "La fecha final no puede estar en el futuro.",
+        "before_min": "Período anterior al admitido por GA4.",
+        "too_long": "Selecciona como máximo {max} días."
+      }
+    },
+    "states": {
+      "titles": {
+        "not_configured": "Integración no configurada",
+        "quota": "Límite de consultas alcanzado",
+        "permission": "Sin acceso a la propiedad de GA4",
+        "invalid": "Filtro inválido",
+        "error": "Error en la consulta"
+      },
+      "help": {
+        "not_configured": "Registra GA_PROPERTY_ID, GOOGLE_CLIENT_EMAIL y GOOGLE_PRIVATE_KEY en las variables de entorno. No se muestra ningún número hasta que haya datos reales disponibles.",
+        "quota": "Se agotó la cuota de la Google Analytics Data API. Los resultados en caché siguen siendo válidos; inténtalo de nuevo más tarde.",
+        "permission": "Agrega el correo de la cuenta de servicio como Lector en la propiedad de GA4 (Administrador > Administración de acceso)."
+      },
+      "retry": "Intentar de nuevo",
+      "loading": "Cargando métricas…",
+      "invalidResponse": "Respuesta inválida del servidor.",
+      "connectionError": "Error de conexión al consultar las métricas."
+    },
+    "api": {
+      "unauthorized": "Sesión inválida o expirada.",
+      "invalidSection": "Sección inválida.",
+      "notConfigured": "La integración con la Google Analytics Data API aún no se ha configurado.",
+      "quota": "Se alcanzó el límite de consultas de la Google Analytics Data API.",
+      "permission": "La cuenta de servicio no tiene acceso a la propiedad de GA4.",
+      "error": "No fue posible consultar Google Analytics en este momento."
+    },
+    "common": {
+      "empty": "Sin datos registrados en el período.",
+      "noPreviousBase": "Sin base anterior",
+      "noChange": "Sin variación",
+      "vsPrevious": " respecto al período anterior",
+      "before": "antes: {value}",
+      "visitors": "{count} visitantes",
+      "uniqueVisitors": "{count} visitantes únicos",
+      "sessions": "Sesiones",
+      "users": "usuarios",
+      "clicks": "clics",
+      "sessionsLower": "sesiones"
+    },
+    "charts": {
+      "heatmapCaption": "Usuarios activos por día de la semana y hora",
+      "heatmapCell": "{day}, {hour}h: {count} usuarios",
+      "funnelEmpty": "Ningún visitante recorrió las etapas en el período.",
+      "funnelContinue": "{rate} continúan"
+    },
+    "eventsTable": {
+      "event": "Evento",
+      "type": "Tipo",
+      "count": "Ocurrencias",
+      "users": "Usuarios",
+      "change": "Variación",
+      "custom": "personalizado",
+      "automatic": "automático",
+      "noRecords": "Sin registros"
+    },
+    "overview": {
+      "totalUsers": "Visitantes únicos (estimado)",
+      "sessions": "Sesiones",
+      "pageViews": "Vistas de página",
+      "avgEngagement": "Tiempo medio de interacción",
+      "avgEngagementHint": "Por usuario activo.",
+      "newUsers": "Visitantes nuevos",
+      "returningUsers": "Visitantes recurrentes",
+      "engagementRate": "Tasa de interacción",
+      "eventCount": "Eventos registrados",
+      "dailyVisitors": "Evolución diaria de visitantes",
+      "visitorsSeries": "Visitantes",
+      "dailyViews": "Evolución de las vistas",
+      "viewsSeries": "Vistas",
+      "hourly": "Accesos por horario",
+      "hourlyDescription": "Sesiones iniciadas en cada hora (America/Bahia).",
+      "topPages": "Páginas más visitadas",
+      "interactions": "Principales interacciones",
+      "interactionsDescription": "Eventos personalizados más frecuentes."
+    },
+    "projects": {
+      "cardClicks": "Clics en las tarjetas",
+      "demoAccess": "Accesos a las demostraciones",
+      "repoAccess": "Accesos a los repositorios",
+      "ranking": "Ranking de proyectos",
+      "rankingDescription": "Ordenado por accesos a la demostración. Las vistas y la interacción solo existen para proyectos con página en el portafolio.",
+      "columns": {
+        "project": "Proyecto",
+        "views": "Vistas",
+        "engagement": "Interacción media",
+        "cardClicks": "Clics en la tarjeta",
+        "demo": "Demostración",
+        "repository": "Repositorio",
+        "share": "Participación"
+      },
+      "externalDemo": "Demostración en sitio externo",
+      "share": "Participación en las interacciones",
+      "shareDescription": "Porcentaje de clics en las tarjetas de cada proyecto.",
+      "shareUnavailable": "Disponible después de registrar la dimensión project_name.",
+      "viewsPerProject": "Vistas por proyecto",
+      "viewsPerProjectDay": "Página interna de cada proyecto, en el día.",
+      "viewsPerProjectPeriod": "Página interna de cada proyecto, en el período."
+    },
+    "barberflow": {
+      "landingVisitors": "Visitantes de la landing page",
+      "pageViews": "Vistas de la página",
+      "avgEngagement": "Tiempo medio de interacción",
+      "modulesViews": "Vistas de los módulos",
+      "modulesViewsHint": {
+        "one": "{count} visitante vio la sección.",
+        "other": "{count} visitantes vieron la sección."
+      },
+      "contactRate": "Tasa de clics de contacto",
+      "contactRateHint": "{users} de {total}. {note}",
+      "comparison": "Plus vs. Premium",
+      "interestDescription": {
+        "one": "{count} visitante mostró interés en algún módulo.",
+        "other": "{count} visitantes mostraron interés en algún módulo."
+      },
+      "clicks": "Clics",
+      "interested": "Interesados",
+      "share": "Participación",
+      "clickShare": "Participación en el total de clics",
+      "trend": "Evolución del interés comercial",
+      "series": {
+        "demo": "Demostración",
+        "quote": "Cotización"
+      },
+      "commercialClicks": "Clics comerciales",
+      "commercialClicksDescription": "Los clics no representan mensajes enviados ni ventas.",
+      "actions": {
+        "plus": "Quiero saber sobre el Plus",
+        "premium": "Quiero saber sobre el Premium",
+        "demo": "Solicitar demostración",
+        "quote": "Solicitar cotización",
+        "screenshots": "Imágenes del sistema ampliadas"
+      },
+      "funnel": "Embudo comercial",
+      "funnelDescription": "Embudo abierto calculado por GA4: los visitantes que llegan directamente a la landing page entran en la etapa 2. Mide clics, no ventas concretadas.",
+      "funnelUnavailable": "Embudo no disponible."
+    },
+    "professional": {
+      "labels": {
+        "resume_download_click": "Solicitudes de descarga del currículum",
+        "whatsapp_click": "WhatsApp profesional",
+        "instagram_click": "Instagram profesional"
+      },
+      "requiresContext": "Requiere la dimensión contact_context.",
+      "resumeHint": "Clics en el botón. No es posible verificar si la descarga se completó.",
+      "linkedinHint": "El sitio aún no tiene un enlace a LinkedIn.",
+      "trend": "Evolución de las interacciones",
+      "ranking": "Ranking de interacciones"
+    },
+    "audience": {
+      "devices": "Dispositivos",
+      "browsers": "Navegadores",
+      "os": "Sistemas operativos",
+      "countries": "Países",
+      "regions": "Estados o regiones",
+      "cities": "Ciudades aproximadas",
+      "citiesDescription": "Estimadas por GA4; pueden no estar disponibles para todos los accesos.",
+      "heatmap": "Días y horarios de mayor actividad",
+      "heatmapDescription": "Usuarios activos por día de la semana y hora (America/Bahia)."
+    },
+    "acquisition": {
+      "sources": "Orígenes de los visitantes",
+      "sourcesDescription": "Sesiones agrupadas por origen.",
+      "channels": "Canales de GA4",
+      "channelsDescription": "Agrupación predeterminada de canales.",
+      "sourceMedium": "Fuente / medio",
+      "campaigns": "Campañas UTM",
+      "campaignsDescription": "Ejemplo de enlace: ?utm_source=instagram&utm_medium=social&utm_campaign=prospeccao_salvador&utm_content=story",
+      "campaignsEmpty": "No hay campañas UTM registradas en el período. Usa enlaces con utm_source, utm_medium, utm_campaign y utm_content.",
+      "visitors": "Visitantes",
+      "engagement": "Interacción"
+    },
+    "eventsSection": {
+      "registered": "Eventos registrados",
+      "registeredDescription": "Los eventos personalizados sin registros en el período aparecen como “Sin registros”.",
+      "dimensions": "Dimensiones personalizadas necesarias",
+      "dimensionsDescription": "Regístralas en GA4 en Administrador > Definiciones personalizadas (alcance: Evento).",
+      "dimensionNames": {
+        "project_name": "Proyecto",
+        "module_name": "Módulo BarberFlow",
+        "contact_context": "Contexto del contacto",
+        "button_location": "Ubicación del botón",
+        "destination_type": "Tipo de destino",
+        "screenshot_name": "Pantalla del sistema"
+      }
+    },
+    "data": {
+      "events": {
+        "project_click": "Clic en la tarjeta del proyecto",
+        "project_demo_click": "Acceso a la demostración",
+        "project_repository_click": "Acceso al repositorio",
+        "barberflow_modules_view": "Vista de los módulos",
+        "barberflow_plus_click": "Interés en el Plus",
+        "barberflow_premium_click": "Interés en el Premium",
+        "barberflow_demo_click": "Solicitar demostración",
+        "barberflow_quote_click": "Solicitar cotización",
+        "screenshot_view": "Pantalla ampliada",
+        "resume_download_click": "Solicitud de descarga del currículum",
+        "whatsapp_click": "WhatsApp",
+        "linkedin_click": "LinkedIn",
+        "github_click": "GitHub (perfil)",
+        "email_click": "Correo electrónico",
+        "instagram_click": "Instagram"
+      },
+      "projects": {
+        "barberflow": "BarberFlow",
+        "loja-roupas": "E-commerce Tienda de Ropa"
+      },
+      "commercialChannel": "{label} comercial",
+      "directAccess": "Acceso directo",
+      "otherChannels": "Otros canales",
+      "notIdentified": "No identificado",
+      "devices": {
+        "mobile": "Celular",
+        "desktop": "Computadora",
+        "tablet": "Tablet",
+        "smart tv": "Smart TV"
+      },
+      "weekdays": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+      "customDimensionWarning": "Registra la dimensión personalizada “{parameter}” en GA4 para ver estos datos.",
+      "contactRate": {
+        "channelsNeedContext": "No disponible: los canales comerciales están activos y requieren la dimensión contact_context.",
+        "noVisitors": "No disponible: ningún visitante en la landing page en el período.",
+        "inconsistent": "No disponible: las estimaciones de usuarios de GA4 fueron inconsistentes en el período.",
+        "scopeWithChannels": "demostración, cotización, WhatsApp o Instagram comerciales",
+        "scopeDirect": "demostración o cotización",
+        "note": "Usuarios distintos de la landing page que hicieron clic en {scope}, en el mismo período."
+      },
+      "funnel": {
+        "portfolio": "Accedió al portafolio",
+        "landing": "Accedió a la landing page",
+        "modules": "Vio los módulos",
+        "interest": "Interés en el Plus o Premium",
+        "contact": "Hizo clic en contacto comercial",
+        "incomplete": "GA4 devolvió un embudo incompleto para el período.",
+        "failed": "No fue posible calcular el embudo secuencial con los datos disponibles."
+      }
+    }
+  }
+}

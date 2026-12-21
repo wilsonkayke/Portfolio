@@ -10,44 +10,39 @@ import {
   getInstagramHref,
 } from "@/lib/barberflow/config";
 import { trackProps, type AnalyticsEventName } from "@/lib/analytics/events";
+import { format } from "@/lib/i18n/messages";
+import { getServerMessages } from "@/lib/i18n/server";
 
 const requests = [
   {
+    id: "demo",
     icon: CalendarCheck,
-    title: "Solicitar demonstração",
-    description:
-      "Veja o BarberFlow funcionando e entenda como ele se encaixa na rotina da sua barbearia.",
-    cta: "Quero uma demonstração",
-    message: "Olá! Gostaria de agendar uma demonstração do BarberFlow.",
     primary: true,
     event: "barberflow_demo_click" as AnalyticsEventName,
   },
   {
+    id: "quote",
     icon: FileText,
-    title: "Solicitar orçamento",
-    description:
-      "Conte um pouco sobre a sua barbearia e receba uma proposta de acordo com o módulo ideal.",
-    cta: "Quero um orçamento",
-    message: "Olá! Gostaria de solicitar um orçamento do BarberFlow para a minha barbearia.",
     primary: false,
     event: "barberflow_quote_click" as AnalyticsEventName,
   },
-];
+] as const;
 
-export default function Contact() {
+export default async function Contact() {
+  const t = (await getServerMessages()).barberflow.contact;
   const whatsappHref = commercialContact.whatsapp
-    ? getContactHref("Olá! Gostaria de saber mais sobre o BarberFlow.")
+    ? getContactHref(t.generalMessage)
     : null;
   const instagramHref = getInstagramHref();
 
   const channels: { icon: LucideIcon; label: string; href: string; event: AnalyticsEventName }[] = [];
   if (whatsappHref) {
-    channels.push({ icon: MessageCircle, label: "WhatsApp comercial", href: whatsappHref, event: "whatsapp_click" });
+    channels.push({ icon: MessageCircle, label: t.whatsappLabel, href: whatsappHref, event: "whatsapp_click" });
   }
   if (instagramHref) {
     channels.push({
       icon: AtSign,
-      label: `Instagram @${commercialContact.instagram}`,
+      label: format(t.instagramLabel, { user: commercialContact.instagram ?? "" }),
       href: instagramHref,
       event: "instagram_click",
     });
@@ -58,15 +53,17 @@ export default function Contact() {
       <div className={`${sectionContainer} py-16 sm:py-20 lg:py-24`}>
         <SectionHeading
           id="contact-title"
-          eyebrow="Contato comercial"
-          title="Vamos organizar a sua barbearia?"
-          description="Solicite uma demonstração ou um orçamento. Valores e condições são apresentados individualmente para cada barbearia."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <ul className="mt-12 grid gap-5 md:grid-cols-2">
-          {requests.map(({ icon: Icon, title, description, cta, message, primary, event }) => (
+          {requests.map(({ id, icon: Icon, primary, event }) => {
+            const { title, description, cta, message } = t.requests[id];
+            return (
             <li
-              key={title}
+              key={id}
               className="flex flex-col rounded-2xl border border-(--bf-line) bg-(--bf-graphite) p-7 sm:p-8"
             >
               <Icon aria-hidden="true" className="size-6 text-(--bf-gold)" strokeWidth={1.75} />
@@ -85,13 +82,14 @@ export default function Contact() {
                 <ArrowRight aria-hidden="true" className="size-4" />
               </ContactLink>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         <div className="mt-8 flex flex-col gap-4 rounded-xl border border-(--bf-line) px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
           {channels.length > 0 ? (
             <>
-              <p className="text-sm text-(--bf-muted)">Fale também pelos nossos canais:</p>
+              <p className="text-sm text-(--bf-muted)">{t.channelsIntro}</p>
               <ul className="flex flex-wrap gap-3">
                 {channels.map(({ icon: Icon, label, href, event }) => (
                   <li key={href}>
@@ -114,14 +112,13 @@ export default function Contact() {
           ) : (
             <>
               <p className="text-sm leading-6 text-(--bf-muted)">
-                O atendimento comercial é feito diretamente pelo desenvolvedor do
-                BarberFlow, Kayke Wilson.
+                {t.directContact}
               </p>
               <a
                 href={commercialContact.fallbackHref}
                 className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg text-sm font-semibold text-(--bf-gold) transition-colors hover:text-(--bf-gold-soft) ${focusRing}`}
               >
-                {commercialContact.fallbackLabel}
+                {t.fallbackLabel}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </>

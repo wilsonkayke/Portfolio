@@ -1,23 +1,26 @@
 "use client";
 
 import { useRef, useState } from "react";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { useMessages } from "@/components/i18n/I18nProvider";
 
 const links = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projetos", label: "Projetos" },
-  { href: "#formacao", label: "Formação" },
-  { href: "#contato", label: "Contato" },
+  { href: "#sobre", key: "about" },
+  { href: "#skills", key: "skills" },
+  { href: "#projetos", key: "projects" },
+  { href: "#formacao", key: "education" },
+  { href: "#contato", key: "contact" },
 ] as const;
 
 export default function Topbar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const t = useMessages().portfolio.nav;
 
   return (
     <header className="sticky top-0 z-50 h-20 px-4 py-3 sm:px-6">
       <nav
-        aria-label="Navegação principal"
+        aria-label={t.ariaLabel}
         onKeyDown={(event) => {
           if (event.key === "Escape" && isOpen) {
             setIsOpen(false);
@@ -31,38 +34,42 @@ export default function Topbar() {
           onClick={() => setIsOpen(false)}
           className="rounded-md text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-500"
         >
-          Kayke <span className="text-green-700 dark:text-green-400">Wilson</span>
+        Kayke <span className="text-green-700 dark:text-green-400">Wilson</span>
         </a>
 
-        <button
-          ref={menuButton}
-          type="button"
-          aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={isOpen}
-          aria-controls="topbar-links"
-          onClick={() => setIsOpen((open) => !open)}
-          className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-green-500 md:hidden dark:hover:bg-neutral-800"
-        >
-          <svg
-            aria-hidden="true"
-            className="size-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
+        <div className="flex items-center gap-2 md:order-last md:ml-3">
+          <LanguageSwitcher tone="portfolio" />
+
+          <button
+            ref={menuButton}
+            type="button"
+            aria-label={isOpen ? t.closeMenu : t.openMenu}
+            aria-expanded={isOpen}
+            aria-controls="topbar-links"
+            onClick={() => setIsOpen((open) => !open)}
+            className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-green-500 md:hidden dark:hover:bg-neutral-800"
           >
-            <path
-              d={isOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
-            />
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              className="size-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            >
+              <path
+                d={isOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
+              />
+            </svg>
+          </button>
+        </div>
 
         <ul
           id="topbar-links"
-          className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl border border-neutral-200 bg-white p-2 shadow-lg md:static md:mt-0 md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none dark:border-neutral-800 dark:bg-neutral-950 md:dark:bg-transparent`}
+          className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl border border-neutral-200 bg-white p-2 shadow-lg md:static md:mt-0 md:ml-auto md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none dark:border-neutral-800 dark:bg-neutral-950 md:dark:bg-transparent`}
         >
-          {links.map(({ href, label }) => (
+          {links.map(({ href, key }) => (
             <li key={href}>
               <a
                 href={href}
@@ -70,10 +77,10 @@ export default function Topbar() {
                 className={
                   href === "#contato"
                     ? "block rounded-lg bg-green-400 px-4 py-2.5 text-center text-sm font-semibold text-neutral-950 transition-colors hover:bg-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 md:ml-2"
-                    : "block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-green-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+                    : "block rounded-lg px-3 py-2.5 md:px-2 lg:px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-green-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
                 }
               >
-                {label}
+                {t.links[key]}
               </a>
             </li>
           ))}

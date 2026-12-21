@@ -1,5 +1,9 @@
 import "server-only";
-import { ANALYTICS_EVENTS, ANALYTICS_EVENT_NAMES, type AnalyticsEventName } from "../../events";
+import {
+  ANALYTICS_EVENT_NAMES,
+  isAnalyticsEventName,
+  type AnalyticsEventName,
+} from "../../events";
 import type { EventMetric, OverviewData } from "../../types";
 import { beginsWithFilter, inListFilter, notFilter, runReports, type GaRow } from "../ga-client";
 import {
@@ -27,7 +31,7 @@ export function toEventMetrics(rows: GaRow[], ctx: SectionContext): EventMetric[
       const before = previous.find((item) => item.dimensions.eventName === event);
       return {
         event,
-        label: ANALYTICS_EVENTS[event]?.label ?? event,
+        label: isAnalyticsEventName(event) ? ctx.m.events[event] : event,
         count: row.metrics.eventCount ?? 0,
         users: row.metrics.totalUsers ?? 0,
         previous: ctx.previous ? (before?.metrics.eventCount ?? 0) : null,

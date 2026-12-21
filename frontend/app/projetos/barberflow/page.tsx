@@ -12,47 +12,44 @@ import Contact from "@/components/barberflow/Contact";
 import Footer from "@/components/barberflow/Footer";
 import { barberflowTheme } from "@/components/barberflow/theme";
 import { pagePath, siteUrl } from "@/lib/barberflow/config";
+import { ogLocales } from "@/lib/i18n/config";
+import { getMessages } from "@/lib/i18n/messages";
+import { getLocale } from "@/lib/i18n/server";
 
-const title = "BarberFlow | Sistema de agendamento e fila para barbearias";
-const description =
-  "Organize agendamentos, fila de espera e atendimentos da sua barbearia em um único sistema web. Conheça os módulos BarberFlow Plus e Premium e solicite uma demonstração.";
-const ogImage = {
-  url: "/assets/images/barberflow/BarberFlowAdmin.png",
-  width: 1917,
-  height: 908,
-  alt: "Painel administrativo do BarberFlow",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const { title, description, keywords, ogImageAlt } = getMessages(locale).meta.barberflow;
+  const ogImage = {
+    url: "/assets/images/barberflow/BarberFlowAdmin.png",
+    width: 1917,
+    height: 908,
+    alt: ogImageAlt,
+  };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
-  keywords: [
-    "BarberFlow",
-    "sistema para barbearia",
-    "agendamento online barbearia",
-    "fila de espera digital",
-    "gestão de barbearia",
-    "painel do barbeiro",
-  ],
-  authors: [{ name: "Kayke Wilson", url: siteUrl }],
-  alternates: { canonical: pagePath },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: pagePath,
-    siteName: "BarberFlow",
+  return {
+    metadataBase: new URL(siteUrl),
     title,
     description,
-    images: [ogImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [ogImage.url],
-  },
-};
+    keywords,
+    authors: [{ name: "Kayke Wilson", url: siteUrl }],
+    alternates: { canonical: pagePath },
+    openGraph: {
+      type: "website",
+      locale: ogLocales[locale],
+      url: pagePath,
+      siteName: "BarberFlow",
+      title,
+      description,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage.url],
+    },
+  };
+}
 
 export default function BarberFlowPage() {
   return (

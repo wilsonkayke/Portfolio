@@ -14,9 +14,9 @@ const SOURCE_BUCKETS: { name: string; pattern: RegExp }[] = [
 
 const IGNORED_CAMPAIGNS = ["(not set)", "(direct)", "(organic)", "(referral)", ""];
 
-function bucketFor(source: string): string {
-  if (source === "(direct)") return "Acesso direto";
-  return SOURCE_BUCKETS.find((bucket) => bucket.pattern.test(source))?.name ?? "Outros canais";
+function bucketFor(source: string, ctx: SectionContext): string {
+  if (source === "(direct)") return ctx.m.directAccess;
+  return SOURCE_BUCKETS.find((bucket) => bucket.pattern.test(source))?.name ?? ctx.m.otherChannels;
 }
 
 export async function getAcquisition(ctx: SectionContext): Promise<AcquisitionData> {
@@ -51,7 +51,7 @@ export async function getAcquisition(ctx: SectionContext): Promise<AcquisitionDa
 
   const buckets = new Map<string, number>();
   for (const row of sources) {
-    const name = bucketFor(row.dimensions.sessionSource);
+    const name = bucketFor(row.dimensions.sessionSource, ctx);
     buckets.set(name, (buckets.get(name) ?? 0) + row.metrics.sessions);
   }
 

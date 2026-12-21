@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { Inbox } from "lucide-react";
+import { useMessages } from "@/components/i18n/I18nProvider";
 
 type PanelProps = {
   title: string;
@@ -25,11 +28,12 @@ export default function Panel({ title, description, action, className = "", chil
   );
 }
 
-export function EmptyData({ message = "Sem dados registrados no período." }: { message?: string }) {
+export function EmptyData({ message }: { message?: string }) {
+  const t = useMessages().metricas.common;
   return (
     <div className="flex h-full min-h-32 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-(--m-line) px-4 py-8 text-center">
       <Inbox aria-hidden="true" className="size-5 text-neutral-600" />
-      <p className="text-sm text-(--m-muted)">{message}</p>
+      <p className="text-sm text-(--m-muted)">{message ?? t.empty}</p>
     </div>
   );
 }

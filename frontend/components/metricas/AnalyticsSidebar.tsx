@@ -8,14 +8,17 @@ import { logout } from "@/app/metricas/login/actions";
 import { dashboardNav } from "./navigation";
 import { focusRing } from "./theme";
 import { useDashboardFilters } from "./useDashboardFilters";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { useMessages } from "@/components/i18n/I18nProvider";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { query } = useDashboardFilters();
+  const t = useMessages().metricas.nav;
 
   return (
     <ul className="space-y-1">
-      {dashboardNav.map(({ href, label, icon: Icon }) => {
+      {dashboardNav.map(({ href, key, icon: Icon }) => {
         const active = pathname === href;
         return (
           <li key={href}>
@@ -33,7 +36,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                 aria-hidden="true"
                 className={`size-4 shrink-0 ${active ? (href.endsWith("barberflow") ? "text-(--m-gold)" : "text-(--m-blue)") : ""}`}
               />
-              {label}
+              {t[key].label}
             </Link>
           </li>
         );
@@ -54,6 +57,7 @@ function Brand() {
 }
 
 function LogoutButton() {
+  const t = useMessages().metricas.sidebar;
   return (
     <form action={logout}>
       <button
@@ -61,7 +65,7 @@ function LogoutButton() {
         className={`flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-sm text-(--m-muted) transition-colors hover:bg-(--m-surface-2)/60 hover:text-white ${focusRing}`}
       >
         <LogOut aria-hidden="true" className="size-4" />
-        Sair
+        {t.logout}
       </button>
     </form>
   );
@@ -70,36 +74,41 @@ function LogoutButton() {
 /** Navegação da área autenticada: fixa no desktop e em gaveta no celular. */
 export default function AnalyticsSidebar() {
   const [open, setOpen] = useState(false);
+  const t = useMessages().metricas.sidebar;
 
   return (
     <>
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-(--m-line) bg-(--m-bg) px-4 py-5 lg:flex">
         <Brand />
-        <nav aria-label="Seções do dashboard" className="mt-8 flex-1">
+        <nav aria-label={t.sectionsLabel} className="mt-8 flex-1">
           <NavLinks />
         </nav>
+        <LanguageSwitcher tone="metricas" className="mb-3 self-start" />
         <LogoutButton />
       </aside>
 
       <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-(--m-line) bg-(--m-bg)/95 px-4 backdrop-blur lg:hidden">
         <Brand />
+        <div className="flex items-center gap-2">
+        <LanguageSwitcher tone="metricas" />
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Abrir navegação"
+          aria-label={t.openNav}
           aria-expanded={open}
           aria-controls="metricas-drawer"
           className={`grid size-10 place-items-center rounded-lg text-white hover:bg-(--m-surface-2) ${focusRing}`}
         >
           <Menu className="size-5" />
         </button>
+        </div>
       </div>
 
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <button
             type="button"
-            aria-label="Fechar navegação"
+            aria-label={t.closeNav}
             className="absolute inset-0 bg-black/60"
             onClick={() => setOpen(false)}
           />
@@ -107,7 +116,7 @@ export default function AnalyticsSidebar() {
             id="metricas-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Navegação do dashboard"
+            aria-label={t.drawerLabel}
             onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
             className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-(--m-line) bg-(--m-bg) px-4 py-5"
           >
@@ -116,14 +125,14 @@ export default function AnalyticsSidebar() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Fechar navegação"
+                aria-label={t.closeNav}
                 autoFocus
                 className={`grid size-10 place-items-center rounded-lg text-white hover:bg-(--m-surface-2) ${focusRing}`}
               >
                 <X className="size-5" />
               </button>
             </div>
-            <nav aria-label="Seções do dashboard" className="mt-8 flex-1">
+            <nav aria-label={t.sectionsLabel} className="mt-8 flex-1">
               <NavLinks onNavigate={() => setOpen(false)} />
             </nav>
             <LogoutButton />

@@ -1,12 +1,15 @@
 "use client";
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { formatNumber } from "@/lib/analytics/format";
+import { useMessages } from "@/components/i18n/I18nProvider";
+import { useFormatters } from "./useFormatters";
 import { EmptyData } from "./Panel";
 import { chartColors, tooltipStyle } from "./theme";
 
 /** Sessões por hora do dia (fuso America/Bahia). */
 export default function HourlyChart({ data }: { data: { hour: number; sessions: number }[] }) {
+  const t = useMessages().metricas.common;
+  const f = useFormatters();
   if (!data.some((item) => item.sessions > 0)) return <EmptyData />;
 
   return (
@@ -27,7 +30,7 @@ export default function HourlyChart({ data }: { data: { hour: number; sessions: 
           <Tooltip
             {...tooltipStyle}
             labelFormatter={(hour) => `${hour}h – ${hour}h59`}
-            formatter={(value) => [formatNumber(Number(value)), "Sessões"]}
+            formatter={(value) => [f.number(Number(value)), t.sessions]}
           />
           <Bar dataKey="sessions" fill={chartColors.blueStrong} radius={[3, 3, 0, 0]} maxBarSize={24} />
         </BarChart>

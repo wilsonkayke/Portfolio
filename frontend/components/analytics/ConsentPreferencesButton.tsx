@@ -1,6 +1,7 @@
 "use client";
 
 import { openConsentPreferences } from "@/lib/analytics/consent";
+import { useMessages } from "@/components/i18n/I18nProvider";
 
 type ConsentPreferencesButtonProps = {
   className?: string;
@@ -10,11 +11,12 @@ type ConsentPreferencesButtonProps = {
 /** Reabre o aviso de consentimento para alterar a preferência. */
 export default function ConsentPreferencesButton({
   className,
-  children = "Preferências de cookies",
+  children,
 }: ConsentPreferencesButtonProps) {
+  const t = useMessages().consent;
   return (
     <button type="button" onClick={openConsentPreferences} className={className}>
-      {children}
+      {children ?? t.preferences}
     </button>
   );
 }

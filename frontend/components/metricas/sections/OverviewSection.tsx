@@ -1,7 +1,9 @@
 "use client";
 
 import { Activity, Clock, Eye, MousePointerClick, Percent, Repeat, UserPlus, Users } from "lucide-react";
-import { formatDuration, formatNumber, formatPercent } from "@/lib/analytics/format";
+import { useMessages } from "@/components/i18n/I18nProvider";
+import { format } from "@/lib/i18n/messages";
+import { useFormatters } from "../useFormatters";
 import BarList from "../BarList";
 import HourlyChart from "../HourlyChart";
 import MetricCard from "../MetricCard";
@@ -11,6 +13,9 @@ import TrafficChart from "../TrafficChart";
 import { chartColors } from "../theme";
 
 export default function OverviewSection() {
+  const messages = useMessages().metricas;
+  const t = messages.overview;
+  const f = useFormatters();
   return (
     <SectionShell section="overview">
       {(data) => {
@@ -18,33 +23,33 @@ export default function OverviewSection() {
         return (
           <>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <MetricCard label="Visitantes únicos (estimado)" metric={kpis.totalUsers} format={formatNumber} icon={Users} />
-              <MetricCard label="Sessões" metric={kpis.sessions} format={formatNumber} icon={Activity} />
-              <MetricCard label="Visualizações de páginas" metric={kpis.pageViews} format={formatNumber} icon={Eye} />
-              <MetricCard label="Tempo médio de engajamento" metric={kpis.avgEngagementTime} format={formatDuration} icon={Clock} hint="Por usuário ativo." />
-              <MetricCard label="Visitantes novos" metric={kpis.newUsers} format={formatNumber} icon={UserPlus} />
-              <MetricCard label="Visitantes recorrentes" metric={kpis.returningUsers} format={formatNumber} icon={Repeat} />
-              <MetricCard label="Taxa de engajamento" metric={kpis.engagementRate} format={(value) => formatPercent(value)} icon={Percent} />
-              <MetricCard label="Eventos registrados" metric={kpis.eventCount} format={formatNumber} icon={MousePointerClick} />
+              <MetricCard label={t.totalUsers} metric={kpis.totalUsers} format={f.number} icon={Users} />
+              <MetricCard label={t.sessions} metric={kpis.sessions} format={f.number} icon={Activity} />
+              <MetricCard label={t.pageViews} metric={kpis.pageViews} format={f.number} icon={Eye} />
+              <MetricCard label={t.avgEngagement} metric={kpis.avgEngagementTime} format={f.duration} icon={Clock} hint={t.avgEngagementHint} />
+              <MetricCard label={t.newUsers} metric={kpis.newUsers} format={f.number} icon={UserPlus} />
+              <MetricCard label={t.returningUsers} metric={kpis.returningUsers} format={f.number} icon={Repeat} />
+              <MetricCard label={t.engagementRate} metric={kpis.engagementRate} format={(value) => f.percent(value)} icon={Percent} />
+              <MetricCard label={t.eventCount} metric={kpis.eventCount} format={f.number} icon={MousePointerClick} />
             </div>
 
             <div className="grid gap-4 xl:grid-cols-2">
-              <Panel title="Evolução diária de visitantes">
-                <TrafficChart data={data.daily} series={[{ key: "users", label: "Visitantes", color: chartColors.blue }]} />
+              <Panel title={t.dailyVisitors}>
+                <TrafficChart data={data.daily} series={[{ key: "users", label: t.visitorsSeries, color: chartColors.blue }]} />
               </Panel>
-              <Panel title="Evolução das visualizações">
-                <TrafficChart data={data.daily} series={[{ key: "views", label: "Visualizações", color: chartColors.blueStrong }]} />
+              <Panel title={t.dailyViews}>
+                <TrafficChart data={data.daily} series={[{ key: "views", label: t.viewsSeries, color: chartColors.blueStrong }]} />
               </Panel>
             </div>
 
             <div className="grid gap-4 xl:grid-cols-3">
-              <Panel title="Acessos por horário" description="Sessões iniciadas em cada hora (America/Bahia)." className="xl:col-span-1">
+              <Panel title={t.hourly} description={t.hourlyDescription} className="xl:col-span-1">
                 <HourlyChart data={data.hourly} />
               </Panel>
-              <Panel title="Páginas mais visitadas" className="xl:col-span-1">
-                <BarList items={data.topPages.map((page) => ({ name: page.path, value: page.views, detail: `${formatNumber(page.users)} visitantes` }))} />
+              <Panel title={t.topPages} className="xl:col-span-1">
+                <BarList items={data.topPages.map((page) => ({ name: page.path, value: page.views, detail: format(messages.common.visitors, { count: f.number(page.users) }) }))} />
               </Panel>
-              <Panel title="Principais interações" description="Eventos personalizados mais frequentes." className="xl:col-span-1">
+              <Panel title={t.interactions} description={t.interactionsDescription} className="xl:col-span-1">
                 <BarList items={data.interactions.map((item) => ({ name: item.label, value: item.count }))} showShare />
               </Panel>
             </div>

@@ -1,21 +1,33 @@
-const integer = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
-const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+import { defaultLocale, intlLocales, type Locale } from "@/lib/i18n/config";
 
-export function formatNumber(value: number | null | undefined): string {
+const cache = new Map<string, Intl.NumberFormat>();
+
+function numberFormat(locale: Locale, options: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const key = `${locale}:${JSON.stringify(options)}`;
+  let formatter = cache.get(key);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(intlLocales[locale], options);
+    cache.set(key, formatter);
+  }
+  return formatter;
+}
+
+export function formatNumber(value: number | null | undefined, locale: Locale = defaultLocale): string {
   if (value === null || value === undefined || Number.isNaN(value)) return "—";
-  return integer.format(value);
+  return numberFormat(locale, { maximumFractionDigits: 0 }).format(value);
 }
 
-/** Recebe uma fração (0.42) e devolve "42%". */
-export function formatPercent(value: number | null | undefined, digits = 1): string {
+/** Recebe uma fração (0.42) e devolve "42%" (ou "42 %", conforme o idioma). */
+export function formatPercent(
+  value: number | null | undefined,
+  digits = 1,
+  locale: Locale = defaultLocale,
+): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return "—";
-  return new Intl.NumberFormat("pt-BR", {
-    style: "percent",
-    maximumFractionDigits: digits,
-  }).format(value);
+  return numberFormat(locale, { style: "percent", maximumFractionDigits: digits }).format(value);
 }
 
-/** Segundos em "1 min 23 s". */
+/** Segundos em "1 min 23 s" (unidades iguais em português e espanhol). */
 export function formatDuration(seconds: number | null | undefined): string {
   if (seconds === null || seconds === undefined || !Number.isFinite(seconds)) return "—";
   const total = Math.round(seconds);
@@ -26,13 +38,8 @@ export function formatDuration(seconds: number | null | undefined): string {
   return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 }
 
-/** "1 visitante", "3 visitantes". */
-export function plural(value: number, singular: string, pluralForm = `${singular}s`): string {
-  return `${formatNumber(value)} ${value === 1 ? singular : pluralForm}`;
-}
-
-export function formatCompact(value: number): string {
-  return value >= 1000 ? `${decimal.format(value / 1000)} mil` : integer.format(value);
+export function formatCompact(value: number, locale: Locale = defaultLocale): string {
+  return numberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(value);
 }
 
 /** Variação relativa. Retorna null quando não há base de comparação. */
@@ -44,3 +51,15 @@ export function computeDelta(current: number, previous: number | null | undefine
 export function safeRatio(part: number, total: number): number | null {
   return total > 0 ? part / total : null;
 }
+
+/** Formatadores já ligados a um idioma, para uso nos componentes. */
+export function createFormatters(locale: Locale) {
+  return {
+    number: (value: number | null | undefined) => formatNumber(value, locale),
+    percent: (value: number | null | undefined, digits = 1) => formatPercent(value, digits, locale),
+    duration: formatDuration,
+    compact: (value: number) => formatCompact(value, locale),
+  };
+}
+
+export type Formatters = ReturnType<typeof createFormatters>;

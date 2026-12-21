@@ -12,7 +12,7 @@ export default function Home() {
     <div className="min-h-screen bg-green-950 font-sans text-white dark:bg-black">
       <Topbar />
 
-      <div className="pt-20">
+      <div className="pt-7 lg:pt-8 ">
         <Hero />
         <About />
         <Skills />

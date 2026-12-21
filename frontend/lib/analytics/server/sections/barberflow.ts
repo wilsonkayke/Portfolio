@@ -1,6 +1,6 @@
 import "server-only";
+import { format } from "@/lib/i18n/messages";
 import {
-  ANALYTICS_EVENTS,
   BARBERFLOW_CONTACT_EVENTS,
   BARBERFLOW_EVENTS,
   BARBERFLOW_INTEREST_EVENTS,
@@ -113,6 +113,7 @@ export async function getBarberFlow(ctx: SectionContext): Promise<BarberFlowData
   const eventMetrics = toEventMetrics(events, ctx);
   const pageUsers = metricValue(page, "totalUsers", ctx);
   const contact = contactRate(
+    ctx,
     pageUsers.value,
     channels ? sumMetric(channels[1], "totalUsers") : sumMetric(directContacts, "totalUsers"),
     channels !== null,
@@ -165,7 +166,7 @@ export async function getBarberFlow(ctx: SectionContext): Promise<BarberFlowData
           const row = channels[0].find((item) => item.dimensions.eventName === event);
           return {
             event,
-            label: `${ANALYTICS_EVENTS[event].label} comercial`,
+            label: format(ctx.m.commercialChannel, { label: ctx.m.events[event] }),
             count: row?.metrics.eventCount ?? 0,
             users: row?.metrics.totalUsers ?? 0,
           };
@@ -187,6 +188,7 @@ export async function getBarberFlow(ctx: SectionContext): Promise<BarberFlowData
 
 /** Calcula a taxa somente quando numerador e denominador são compatíveis. */
 function contactRate(
+  ctx: SectionContext,
   pageUsers: number,
   contactUsers: number,
   channelsMeasured: boolean,
@@ -197,27 +199,25 @@ function contactRate(
     return {
       rate: null,
       users: null,
-      note: "Indisponível: os canais comerciais estão ativos e exigem a dimensão contact_context.",
+      note: ctx.m.contactRate.channelsNeedContext,
     };
   }
   if (pageUsers === 0) {
-    return { rate: null, users: contactUsers, note: "Indisponível: nenhum visitante na landing page no período." };
+    return { rate: null, users: contactUsers, note: ctx.m.contactRate.noVisitors };
   }
   if (contactUsers > pageUsers) {
     return {
       rate: null,
       users: contactUsers,
-      note: "Indisponível: as estimativas de usuários do GA4 ficaram inconsistentes no período.",
+      note: ctx.m.contactRate.inconsistent,
     };
   }
 
-  const scope = channelsMeasured
-    ? "demonstração, orçamento, WhatsApp ou Instagram comerciais"
-    : "demonstração ou orçamento";
+  const scope = channelsMeasured ? ctx.m.contactRate.scopeWithChannels : ctx.m.contactRate.scopeDirect;
   return {
     rate: contactUsers / pageUsers,
     users: contactUsers,
-    note: `Usuários distintos da landing page que clicaram em ${scope}, no mesmo período.`,
+    note: format(ctx.m.contactRate.note, { scope }),
   };
 }
 
@@ -239,15 +239,21 @@ const pageStep = (pagePath: string): GaFilterExpression => ({
   funnelFieldFilter: { fieldName: "pagePath", stringFilter: { matchType: "EXACT", value: pagePath } },
 });
 
+/**
+ * Os nomes enviados ao GA4 ficam fixos (independentes do idioma); o rótulo
+ * exibido vem de `key` (metricas.data.funnel).
+ */
 const FUNNEL_STEPS = [
-  { name: "Acessou o portfólio", filterExpression: pageStep("/") },
-  { name: "Acessou a landing page", filterExpression: pageStep(BARBERFLOW_PAGE) },
-  { name: "Visualizou os módulos", filterExpression: eventStep("barberflow_modules_view") },
+  { key: "portfolio" as const, name: "Acessou o portfólio", filterExpression: pageStep("/") },
+  { key: "landing" as const, name: "Acessou a landing page", filterExpression: pageStep(BARBERFLOW_PAGE) },
+  { key: "modules" as const, name: "Visualizou os módulos", filterExpression: eventStep("barberflow_modules_view") },
   {
+    key: "interest" as const,
     name: "Interesse no Plus ou Premium",
     filterExpression: { orGroup: { expressions: BARBERFLOW_INTEREST_EVENTS.map(eventStep) } },
   },
   {
+    key: "contact" as const,
     name: "Clicou em contato comercial",
     filterExpression: {
       orGroup: {
@@ -271,14 +277,14 @@ async function getFunnel(
   try {
     const result = await runFunnelReport({
       dateRanges: [{ startDate: ctx.range.start, endDate: ctx.range.end }],
-      funnel: { isOpenFunnel: true, steps: FUNNEL_STEPS },
+      funnel: { isOpenFunnel: true, steps: FUNNEL_STEPS.map(({ name, filterExpression }) => ({ name, filterExpression })) },
     });
 
     const steps = FUNNEL_STEPS.map((step, index) => {
       const row = result.steps.find((item) => item.name.replace(/^\d+\.\s*/, "") === step.name)
         ?? result.steps[index];
       return {
-        name: step.name,
+        name: ctx.m.funnel[step.key],
         users: row?.metrics.activeUsers ?? 0,
         completionRate: row?.metrics.funnelStepCompletionRate ?? null,
         abandonments: row?.metrics.funnelStepAbandonments ?? null,
@@ -286,14 +292,14 @@ async function getFunnel(
     });
 
     if (result.steps.length < FUNNEL_STEPS.length && result.steps.length > 0) {
-      return { funnel: null, funnelError: "O GA4 retornou um funil incompleto para o período." };
+      return { funnel: null, funnelError: ctx.m.funnel.incomplete };
     }
     return { funnel: steps, funnelError: null };
   } catch (error) {
     if (error instanceof GaError && error.kind === "quota") throw error;
     return {
       funnel: null,
-      funnelError: "Não foi possível calcular o funil sequencial com os dados disponíveis.",
+      funnelError: ctx.m.funnel.failed,
     };
   }
 }

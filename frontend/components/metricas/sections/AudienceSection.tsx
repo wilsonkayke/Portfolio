@@ -1,6 +1,7 @@
 "use client";
 
 import type { AudienceData } from "@/lib/analytics/types";
+import { useMessages } from "@/components/i18n/I18nProvider";
 import BarList from "../BarList";
 import DonutChart from "../DonutChart";
 import Heatmap from "../Heatmap";
@@ -9,15 +10,17 @@ import SectionShell from "../SectionShell";
 
 /** Dispositivos, navegadores e sistemas operacionais. */
 function DeviceChart({ data }: { data: AudienceData }) {
+  const messages = useMessages().metricas;
+  const t = messages.audience;
   return (
     <div className="grid gap-4 xl:grid-cols-3">
-      <Panel title="Dispositivos">
-        <DonutChart items={data.devices} centerLabel="usuários" />
+      <Panel title={t.devices}>
+        <DonutChart items={data.devices} centerLabel={messages.common.users} />
       </Panel>
-      <Panel title="Navegadores">
+      <Panel title={t.browsers}>
         <BarList items={data.browsers} showShare />
       </Panel>
-      <Panel title="Sistemas operacionais">
+      <Panel title={t.os}>
         <BarList items={data.operatingSystems} showShare />
       </Panel>
     </div>
@@ -26,15 +29,16 @@ function DeviceChart({ data }: { data: AudienceData }) {
 
 /** Localização aproximada fornecida pelo GA4, sem localização precisa. */
 function GeographicMetrics({ data }: { data: AudienceData }) {
+  const t = useMessages().metricas.audience;
   return (
     <div className="grid gap-4 xl:grid-cols-3">
-      <Panel title="Países">
+      <Panel title={t.countries}>
         <BarList items={data.countries} showShare />
       </Panel>
-      <Panel title="Estados ou regiões">
+      <Panel title={t.regions}>
         <BarList items={data.regions} showShare />
       </Panel>
-      <Panel title="Cidades aproximadas" description="Estimadas pelo GA4; podem não estar disponíveis para todos os acessos.">
+      <Panel title={t.cities} description={t.citiesDescription}>
         <BarList items={data.cities} showShare />
       </Panel>
     </div>
@@ -42,13 +46,14 @@ function GeographicMetrics({ data }: { data: AudienceData }) {
 }
 
 export default function AudienceSection() {
+  const t = useMessages().metricas.audience;
   return (
     <SectionShell section="audience">
       {(data) => (
         <>
           <DeviceChart data={data} />
           <GeographicMetrics data={data} />
-          <Panel title="Dias e horários de maior movimento" description="Usuários ativos por dia da semana e hora (America/Bahia).">
+          <Panel title={t.heatmap} description={t.heatmapDescription}>
             <Heatmap data={data.heatmap} />
           </Panel>
         </>
