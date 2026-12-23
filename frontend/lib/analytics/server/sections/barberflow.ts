@@ -30,18 +30,22 @@ import {
   withCustomDimension,
   type SectionContext,
 } from "../report-utils";
-import { commercialContact, pagePath as barberflowPagePath } from "@/lib/barberflow/config";
+import { commercialContact, pagePaths as barberflowPagePaths } from "@/lib/barberflow/config";
 import { toEventMetrics } from "./overview";
 
-/** Rota comercial existente, definida uma única vez em lib/barberflow/config. */
-export const BARBERFLOW_PAGE = barberflowPagePath;
+/**
+ * Rotas da landing page (a original e a da central comercial). As consultas
+ * filtram pelas duas sem usar pagePath como dimensão: assim o GA4 devolve
+ * usuários distintos do conjunto, sem contar duas vezes quem visitou ambas.
+ */
+const onLandingPage = inListFilter("pagePath", barberflowPagePaths);
 
+/** WhatsApp e Instagram comerciais também existem em outras soluções: só contam os das rotas do BarberFlow. */
 const commercialChannelsFilter = andFilter(
+  onLandingPage,
   inListFilter("eventName", SHARED_CONTACT_EVENTS),
   exactFilter("customEvent:contact_context", "commercial"),
 );
-
-const onLandingPage = exactFilter("pagePath", BARBERFLOW_PAGE);
 
 /**
  * Taxa de cliques para contato = usuários distintos que, na landing page,
@@ -66,7 +70,7 @@ export async function getBarberFlow(ctx: SectionContext): Promise<BarberFlowData
     {
       dateRanges: compareRanges(ctx),
       metrics: mets("totalUsers", "screenPageViews", "sessions", "userEngagementDuration", "activeUsers"),
-      dimensionFilter: exactFilter("pagePath", BARBERFLOW_PAGE),
+      dimensionFilter: onLandingPage,
     },
     {
       dateRanges: compareRanges(ctx),
@@ -235,8 +239,8 @@ const commercialEventStep = (eventName: string): GaFilterExpression => ({
   },
 });
 
-const pageStep = (pagePath: string): GaFilterExpression => ({
-  funnelFieldFilter: { fieldName: "pagePath", stringFilter: { matchType: "EXACT", value: pagePath } },
+const pageStep = (...pagePaths: string[]): GaFilterExpression => ({
+  funnelFieldFilter: { fieldName: "pagePath", inListFilter: { values: pagePaths } },
 });
 
 /**
@@ -245,7 +249,7 @@ const pageStep = (pagePath: string): GaFilterExpression => ({
  */
 const FUNNEL_STEPS = [
   { key: "portfolio" as const, name: "Acessou o portfólio", filterExpression: pageStep("/") },
-  { key: "landing" as const, name: "Acessou a landing page", filterExpression: pageStep(BARBERFLOW_PAGE) },
+  { key: "landing" as const, name: "Acessou a landing page", filterExpression: pageStep(...barberflowPagePaths) },
   { key: "modules" as const, name: "Visualizou os módulos", filterExpression: eventStep("barberflow_modules_view") },
   {
     key: "interest" as const,
@@ -259,7 +263,14 @@ const FUNNEL_STEPS = [
       orGroup: {
         expressions: [
           ...BARBERFLOW_CONTACT_EVENTS.map(eventStep),
-          ...SHARED_CONTACT_EVENTS.map(commercialEventStep),
+          {
+            andGroup: {
+              expressions: [
+                pageStep(...barberflowPagePaths),
+                { orGroup: { expressions: SHARED_CONTACT_EVENTS.map(commercialEventStep) } },
+              ],
+            },
+          },
         ],
       },
     },

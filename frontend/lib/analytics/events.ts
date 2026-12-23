@@ -32,7 +32,7 @@ export type AnalyticsParams = {
   screenshot_name?: string;
 };
 
-type EventCategory = "projects" | "professional" | "barberflow" | "contact";
+type EventCategory = "projects" | "professional" | "barberflow" | "solutions" | "contact";
 
 type EventDefinition = {
   label: string;
@@ -85,6 +85,31 @@ export const ANALYTICS_EVENTS = {
     label: "Tela ampliada",
     category: "barberflow",
     description: "Abertura de uma imagem do sistema na galeria.",
+  },
+  solutions_nav_click: {
+    label: "Clique no menu Soluções",
+    category: "solutions",
+    description: "Clique em “Soluções” no menu do portfólio ou da central comercial.",
+  },
+  solution_details_click: {
+    label: "Clique no card da solução",
+    category: "solutions",
+    description: "Clique em “Conhecer sistema” na central comercial.",
+  },
+  solution_demo_click: {
+    label: "Solicitar demonstração (soluções)",
+    category: "solutions",
+    description: "Pedido de demonstração na central ou no LojaRoupa. O BarberFlow usa barberflow_demo_click.",
+  },
+  solution_quote_click: {
+    label: "Solicitar proposta (soluções)",
+    category: "solutions",
+    description: "Pedido de proposta no LojaRoupa. O BarberFlow usa barberflow_quote_click.",
+  },
+  solution_prototype_click: {
+    label: "Acesso ao protótipo da solução",
+    category: "solutions",
+    description: "Abertura do protótipo público a partir da página comercial.",
   },
   resume_download_click: {
     label: "Solicitação de download do currículo",

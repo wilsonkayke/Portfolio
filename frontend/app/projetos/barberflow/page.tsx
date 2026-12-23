@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
 import Topbar from "@/components/barberflow/Topbar";
-import Hero from "@/components/barberflow/Hero";
-import Problems from "@/components/barberflow/Problems";
-import Features from "@/components/barberflow/Features";
-import HowItWorks from "@/components/barberflow/HowItWorks";
-import Screenshots from "@/components/barberflow/Screenshots";
-import Plans from "@/components/barberflow/Plans";
-import Differentials from "@/components/barberflow/Differentials";
-import FAQ from "@/components/barberflow/FAQ";
-import Contact from "@/components/barberflow/Contact";
+import LandingSections from "@/components/barberflow/LandingSections";
 import Footer from "@/components/barberflow/Footer";
 import { barberflowTheme } from "@/components/barberflow/theme";
-import { pagePath, siteUrl } from "@/lib/barberflow/config";
+import { canonicalPath, siteUrl } from "@/lib/barberflow/config";
 import { ogLocales } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { getLocale } from "@/lib/i18n/server";
@@ -32,11 +24,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords,
     authors: [{ name: "Kayke Wilson", url: siteUrl }],
-    alternates: { canonical: pagePath },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       type: "website",
       locale: ogLocales[locale],
-      url: pagePath,
+      url: canonicalPath,
       siteName: "BarberFlow",
       title,
       description,
@@ -56,15 +48,7 @@ export default function BarberFlowPage() {
     <div className={`${barberflowTheme} min-h-screen bg-(--bf-black) text-white`}>
       <Topbar />
       <main>
-        <Hero />
-        <Problems />
-        <Features />
-        <HowItWorks />
-        <Screenshots />
-        <Plans />
-        <Differentials />
-        <FAQ />
-        <Contact />
+        <LandingSections />
       </main>
       <Footer />
     </div>

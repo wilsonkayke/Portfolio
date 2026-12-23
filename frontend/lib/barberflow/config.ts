@@ -1,41 +1,21 @@
-/**
- * Configuração comercial do BarberFlow.
- *
- * Preencha os canais abaixo quando estiverem definidos. Enquanto um canal
- * estiver como `null`, ele não é exibido na página e os botões de contato
- * usam o `fallbackHref` (seção de contato do portfólio).
- */
-export const commercialContact = {
-  /** Número do WhatsApp comercial no formato internacional, só dígitos. Ex.: "5511999999999". */
-  whatsapp: null as string | null,
-  /** Usuário do Instagram comercial, sem "@". Ex.: "barberflow". */
-  instagram: null as string | null,
-  /** Destino usado enquanto nenhum canal comercial estiver configurado. */
-  fallbackHref: "/#contato",
-};
+/** Configuração do BarberFlow. Os canais de contato ficam em lib/commercial/contact. */
+import { solutionPaths } from "@/lib/solutions/paths";
+
+export {
+  commercialContact,
+  getContactDestinationType,
+  getContactHref,
+  getInstagramHref,
+  isExternalHref,
+} from "@/lib/commercial/contact";
 
 export const siteUrl = "https://www.kaykewilson.com.br";
+
+/** Rota original da landing page: referência das métricas históricas. */
 export const pagePath = "/projetos/barberflow";
 
-/** Monta o link de contato para uma mensagem. Usa o WhatsApp quando configurado. */
-export function getContactHref(message: string): string {
-  const { whatsapp, fallbackHref } = commercialContact;
+/** URL canônica da landing page, usada pelas duas rotas. */
+export const canonicalPath = solutionPaths.barberflow;
 
-  if (!whatsapp) return fallbackHref;
-
-  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-}
-
-export function getInstagramHref(): string | null {
-  const { instagram } = commercialContact;
-  return instagram ? `https://www.instagram.com/${instagram}/` : null;
-}
-
-export function isExternalHref(href: string): boolean {
-  return href.startsWith("http");
-}
-
-/** Destino de um link de contato, usado no parâmetro destination_type das métricas. */
-export function getContactDestinationType(href: string): "whatsapp" | "internal_page" {
-  return href.startsWith("https://wa.me/") ? "whatsapp" : "internal_page";
-}
+/** Todas as rotas que exibem a landing page. As métricas agregam as duas. */
+export const pagePaths = [pagePath, solutionPaths.barberflow] as const;

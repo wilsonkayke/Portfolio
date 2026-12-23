@@ -13,21 +13,20 @@ import {
 } from "../report-utils";
 
 export async function getProjects(ctx: SectionContext): Promise<ProjectsData> {
-  const pagePaths = trackedProjects.flatMap((project) => (project.pagePath ? [project.pagePath] : []));
-
-  const [pages, totals] = await runReports([
-    {
-      dateRanges: currentRange(ctx),
-      dimensions: dims("pagePath"),
-      metrics: mets("screenPageViews", "totalUsers", "userEngagementDuration", "activeUsers"),
-      dimensionFilter: inListFilter("pagePath", pagePaths),
-    },
+  const [totals, ...pages] = await runReports([
     {
       dateRanges: currentRange(ctx),
       dimensions: dims("eventName"),
       metrics: mets("eventCount"),
       dimensionFilter: inListFilter("eventName", PROJECT_EVENTS),
     },
+    // Um relatório por projeto, sem a dimensão pagePath: usuários distintos do
+    // conjunto de rotas, e não a soma dos usuários de cada uma.
+    ...trackedProjects.map((project) => ({
+      dateRanges: currentRange(ctx),
+      metrics: mets("screenPageViews", "totalUsers", "userEngagementDuration", "activeUsers"),
+      dimensionFilter: inListFilter("pagePath", project.pagePaths),
+    })),
   ]);
 
   const perProject = await withCustomDimension(ctx, "project_name", async () => {
@@ -52,8 +51,8 @@ export async function getProjects(ctx: SectionContext): Promise<ProjectsData> {
       "eventCount",
     );
 
-  const projects = trackedProjects.map((project) => {
-    const page = pages.find((row) => row.dimensions.pagePath === project.pagePath);
+  const projects = trackedProjects.map((project, index) => {
+    const page = pages[index]?.[0];
     const activeUsers = page?.metrics.activeUsers ?? 0;
     return {
       slug: project.slug,
