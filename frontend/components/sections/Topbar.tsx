@@ -1,16 +1,26 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { useMessages } from "@/components/i18n/I18nProvider";
+import { trackProps } from "@/lib/analytics/events";
+import { solutionPaths } from "@/lib/solutions/paths";
 
 const links = [
   { href: "#sobre", key: "about" },
   { href: "#skills", key: "skills" },
   { href: "#projetos", key: "projects" },
   { href: "#formacao", key: "education" },
+  { href: solutionPaths.hub, key: "solutions" },
   { href: "#contato", key: "contact" },
 ] as const;
+
+const solutionsTracking = trackProps("solutions_nav_click", {
+  contact_context: "commercial",
+  button_location: "portfolio_topbar",
+  destination_type: "internal_page",
+});
 
 export default function Topbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +42,7 @@ export default function Topbar() {
         <a
           href="#home"
           onClick={() => setIsOpen(false)}
-          className="rounded-md text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-500"
+          className="rounded-md text-lg font-bold whitespace-nowrap tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-500"
         >
         Kayke <span className="text-green-700 dark:text-green-400">Wilson</span>
         </a>
@@ -69,21 +79,26 @@ export default function Topbar() {
           id="topbar-links"
           className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full mt-2 flex-col gap-1 rounded-2xl border border-neutral-200 bg-white p-2 shadow-lg md:static md:mt-0 md:ml-auto md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none dark:border-neutral-800 dark:bg-neutral-950 md:dark:bg-transparent`}
         >
-          {links.map(({ href, key }) => (
+          {links.map(({ href, key }) => {
+            // Âncoras da própria página continuam como <a>; só rotas usam o Link.
+            const Anchor = href.startsWith("/") ? Link : "a";
+            return (
             <li key={href}>
-              <a
+              <Anchor
                 href={href}
                 onClick={() => setIsOpen(false)}
+                {...(key === "solutions" ? solutionsTracking : {})}
                 className={
                   href === "#contato"
-                    ? "block rounded-lg bg-green-400 px-4 py-2.5 text-center text-sm font-semibold text-neutral-950 transition-colors hover:bg-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 md:ml-2"
-                    : "block rounded-lg px-3 py-2.5 md:px-2 lg:px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-green-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+                    ? "block rounded-lg bg-green-400 px-4 py-2.5 text-center text-sm font-semibold text-neutral-950 transition-colors hover:bg-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 md:ml-1 md:px-3 lg:ml-2 lg:px-4"
+                    : "block rounded-lg px-3 py-2.5 whitespace-nowrap md:px-1.5 md:text-[13px] lg:px-3 lg:text-sm text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-green-500 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
                 }
               >
                 {t.links[key]}
-              </a>
+              </Anchor>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </nav>
     </header>

@@ -27,7 +27,12 @@ const imageSrc = (file: string) => `${screenshotBasePath}/${file}`;
 
 const iconButton = `grid size-11 place-items-center rounded-full border border-(--bf-line) bg-(--bf-graphite) text-white transition-colors hover:border-(--bf-gold) hover:text-(--bf-gold) disabled:pointer-events-none disabled:opacity-30 ${focusRing}`;
 
-export default function Screenshots() {
+type ScreenshotsProps = {
+  /** Paleta da galeria ampliada, que é renderizada fora da página (portal). */
+  theme?: string;
+};
+
+export default function Screenshots({ theme = barberflowTheme }: ScreenshotsProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const t = useMessages().barberflow.screenshots;
   const total = screenshots.length;
@@ -131,7 +136,7 @@ export default function Screenshots() {
             if (event.key === "ArrowRight") go(1);
             if (event.key === "ArrowLeft") go(-1);
           }}
-          className={`${barberflowTheme} inset-0 top-0 left-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none bg-black/95 p-0 text-white ring-0 sm:max-w-none`}
+          className={`${theme} inset-0 top-0 left-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none bg-black/95 p-0 text-white ring-0 sm:max-w-none`}
         >
           {active && activeIndex !== null && (
             <>

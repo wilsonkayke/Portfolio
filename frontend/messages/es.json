@@ -21,6 +21,20 @@
         "panel del barbero"
       ]
     },
+    "solutions": {
+      "hub": {
+        "title": "Soluciones digitales para negocios | Kayke Wilson",
+        "description": "Sistemas para barberías y tiendas de ropa. Conoce BarberFlow y LojaRoupa y solicita una demostración. Atención en Feira de Santana y la región."
+      },
+      "barberflow": {
+        "title": "BarberFlow: agenda, fila y gestión para barberías | Kayke Wilson",
+        "description": "Reservas en línea, fila digital y panel administrativo para tu barbería. Conoce las pantallas y los módulos Plus y Premium y solicita una demostración de BarberFlow."
+      },
+      "lojaroupa": {
+        "title": "LojaRoupa: gestión para tiendas de ropa | Kayke Wilson",
+        "description": "Sistema en desarrollo para tiendas de ropa: productos, variantes por color y talla, inventario y punto de venta. Conoce el proyecto y conversemos sobre tu tienda."
+      }
+    },
     "metricas": {
       "title": "Métricas | Área administrativa"
     }
@@ -50,6 +64,7 @@
         "skills": "Habilidades",
         "projects": "Proyectos",
         "education": "Formación",
+        "solutions": "Soluciones",
         "contact": "Contacto"
       }
     },
@@ -445,7 +460,7 @@
           "title": "Solicitar demostración",
           "description": "Ve BarberFlow en funcionamiento y descubre cómo se adapta a la rutina de tu barbería.",
           "cta": "Quiero una demostración",
-          "message": "¡Hola! Me gustaría agendar una demostración de BarberFlow."
+          "message": "¡Hola! Conocí BarberFlow por el sitio y me gustaría solicitar una demostración para mi barbería."
         },
         "quote": {
           "title": "Solicitar cotización",
@@ -465,6 +480,188 @@
       "developedBy": "Desarrollado por",
       "privacy": "Privacidad",
       "portfolio": "Ver portafolio profesional"
+    }
+  },
+  "solutions": {
+    "nav": {
+      "ariaLabel": "Navegación comercial",
+      "footerAriaLabel": "Navegación del pie de página",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "home": "Kayke Wilson, página de soluciones",
+      "solutions": "Soluciones",
+      "contact": "Contacto comercial",
+      "portfolio": "Portafolio profesional"
+    },
+    "status": {
+      "demoReady": "Demostración a solicitud",
+      "prototype": "Prototipo",
+      "inDevelopment": "En desarrollo",
+      "planned": "Planificado"
+    },
+    "hub": {
+      "eyebrow": "Tecnología para negocios",
+      "titleStart": "Transformamos negocios",
+      "titleHighlight": "a través de la tecnología.",
+      "description": "Soluciones digitales para simplificar operaciones, organizar procesos y ayudar a las empresas a evolucionar.",
+      "viewSolutions": "Conocer soluciones"
+    },
+    "catalog": {
+      "title": "Soluciones para tu negocio",
+      "description": "Elige tu segmento y descubre cómo funciona cada sistema.",
+      "cta": "Conocer sistema",
+      "items": {
+        "barberflow": {
+          "segment": "Barberías",
+          "description": "Reservas, filas y gestión inteligente para barberías.",
+          "imageAlt": "Panel administrativo de BarberFlow con indicadores del día y lista de reservas",
+          "highlights": [
+            "Agenda",
+            "Fila",
+            "Gestión"
+          ]
+        },
+        "lojaroupa": {
+          "segment": "Tiendas de ropa y comercio minorista",
+          "description": "E-commerce, punto de venta e inventario integrado para el comercio minorista.",
+          "imageAlt": "",
+          "highlights": [
+            "E-commerce",
+            "Punto de venta",
+            "Inventario"
+          ]
+        }
+      }
+    },
+    "contact": {
+      "demoCta": "Solicitar demostración",
+      "quoteCta": "Conversar sobre una propuesta",
+      "whatsappLabel": "Resolver dudas por WhatsApp",
+      "fallbackNote": "La atención la realiza directamente Kayke Wilson. Los botones abren la sección de contacto del portafolio, con correo electrónico y otros canales.",
+      "hub": {
+        "title": "Tu negocio merece evolucionar.",
+        "description": "Atención en Feira de Santana y la región.",
+        "demoMessage": "¡Hola! Conocí las soluciones por el sitio y me gustaría solicitar una demostración.",
+        "generalMessage": "¡Hola! Conocí las soluciones por el sitio y me gustaría resolver algunas dudas."
+      },
+      "lojaroupa": {
+        "title": "¿Conversamos sobre tu tienda?",
+        "description": "Mira lo que ya está en construcción y cuéntanos cómo funciona hoy tu tienda. El alcance y las condiciones se tratan de forma individual.",
+        "demoMessage": "¡Hola! Conocí LojaRoupa por el sitio y me gustaría solicitar una demostración para mi tienda.",
+        "quoteMessage": "¡Hola! Conocí LojaRoupa por el sitio y me gustaría conversar sobre una propuesta comercial para mi tienda.",
+        "generalMessage": "¡Hola! Conocí LojaRoupa por el sitio y me gustaría saber cómo el sistema puede ayudar a mi tienda."
+      }
+    },
+    "lojaroupa": {
+      "hero": {
+        "eyebrow": "Gestión para tiendas de ropa",
+        "titleStart": "Tu tienda física y en línea.",
+        "titleHighlight": "Una única gestión.",
+        "description": "LojaRoupa se está construyendo para reunir productos, inventario, ventas en mostrador y tienda en línea en un solo sistema."
+      },
+      "problems": {
+        "eyebrow": "Problemas",
+        "title": "Lo que queremos quitar del camino de tu tienda",
+        "items": [
+          {
+            "title": "Inventario que no cuadra",
+            "description": "La prenda se vendió en el mostrador, pero sigue publicada en internet."
+          },
+          {
+            "title": "Colores y tallas difíciles de controlar",
+            "description": "Cada modelo tiene varios colores y tallas, anotados en cuadernos o planillas."
+          },
+          {
+            "title": "Pedidos dispersos en conversaciones",
+            "description": "Preparar, revisar y entregar depende de buscar mensajes antiguos."
+          },
+          {
+            "title": "Cierre de caja manual",
+            "description": "Revisar ventas y valores al final del día toma tiempo y da lugar a errores."
+          }
+        ]
+      },
+      "benefits": {
+        "eyebrow": "Beneficios esperados",
+        "title": "Lo que la tienda debería ganar con el sistema",
+        "items": {
+          "singleSource": {
+            "title": "Una sola fuente de información",
+            "description": "Tienda física y en línea consultando los mismos productos y el mismo inventario."
+          },
+          "lessManual": {
+            "title": "Menos procesos manuales",
+            "description": "Menos dependencia de cuadernos, planillas y revisiones repetidas."
+          },
+          "visibility": {
+            "title": "Más claridad sobre el inventario",
+            "description": "Saber qué hay de cada prenda, por color y talla, antes de vender o reponer."
+          }
+        }
+      },
+      "features": {
+        "eyebrow": "Funcionalidades",
+        "title": "Lo que ya está en construcción y lo que viene después",
+        "description": "LojaRoupa aún no está terminado. Cada elemento muestra su etapa actual.",
+        "currentTitle": "En construcción",
+        "plannedTitle": "Próximas etapas",
+        "items": {
+          "products": {
+            "title": "Gestión de productos",
+            "description": "Registro de productos, categorías, imágenes y precios."
+          },
+          "variants": {
+            "title": "Variantes por color y talla",
+            "description": "Control de cada combinación de color y talla de una prenda."
+          },
+          "stock": {
+            "title": "Control de inventario",
+            "description": "Entradas, salidas, ajustes, reservas e historial de movimientos."
+          },
+          "pos": {
+            "title": "Punto de venta",
+            "description": "Venta en mostrador con búsqueda de productos y ventas en espera."
+          },
+          "cash": {
+            "title": "Control de caja",
+            "description": "Apertura, ingreso, retiro y cierre de caja."
+          },
+          "catalog": {
+            "title": "Catálogo en línea",
+            "description": "Vitrina pública con productos de ejemplo, aún sin conexión con la gestión."
+          },
+          "integration": {
+            "title": "Inventario integrado físico y en línea",
+            "description": "Ventas de la tienda y de internet actualizando el mismo inventario."
+          },
+          "orders": {
+            "title": "Gestión de pedidos",
+            "description": "Seguimiento de cada pedido en línea, de la compra a la finalización."
+          },
+          "fulfillment": {
+            "title": "Retiro en tienda y entrega",
+            "description": "Elección entre retirar en la tienda o recibir en el domicilio."
+          },
+          "receipts": {
+            "title": "Impresión de comprobantes",
+            "description": "Comprobantes de pedidos para preparación y entrega."
+          }
+        }
+      },
+      "stage": {
+        "eyebrow": "Etapa del proyecto",
+        "title": "Un sistema en desarrollo, sin promesa de plazos",
+        "paragraphs": [
+          "El área de gestión está en construcción: productos, inventario, punto de venta y caja ya tienen una implementación en curso. La tienda en línea integrada, los pedidos y las entregas forman parte de las próximas etapas.",
+          "La vitrina pública es un prototipo visual. Los productos y precios son ejemplos, y no representa el sistema completo."
+        ],
+        "prototypeCta": "Ver prototipo de la vitrina"
+      }
+    },
+    "footer": {
+      "tagline": "Soluciones digitales para negocios.",
+      "region": "Atención en Feira de Santana y la región.",
+      "privacy": "Privacidad"
     }
   },
   "consent": {
@@ -507,7 +704,7 @@
       {
         "title": "Para qué se usan las métricas",
         "paragraphs": [
-          "Los datos se analizan de forma agregada para entender qué proyectos y contenidos generan más interés, qué canales atraen visitantes y cómo mejorar el portafolio y la presentación de BarberFlow. Los reportes pueden tener demoras de procesamiento y no identifican a los visitantes de forma individual."
+          "Los datos se analizan de forma agregada para entender qué proyectos y contenidos generan más interés, qué canales atraen visitantes y cómo mejorar el portafolio, la central de soluciones y la presentación de BarberFlow y LojaRoupa. Los reportes pueden tener demoras de procesamiento y no identifican a los visitantes de forma individual."
         ]
       },
       {
@@ -796,6 +993,11 @@
         "barberflow_demo_click": "Solicitar demostración",
         "barberflow_quote_click": "Solicitar cotización",
         "screenshot_view": "Pantalla ampliada",
+        "solutions_nav_click": "Clic en el menú Soluciones",
+        "solution_details_click": "Clic en la tarjeta de la solución",
+        "solution_demo_click": "Solicitar demostración (soluciones)",
+        "solution_quote_click": "Solicitar propuesta (soluciones)",
+        "solution_prototype_click": "Acceso al prototipo de la solución",
         "resume_download_click": "Solicitud de descarga del currículum",
         "whatsapp_click": "WhatsApp",
         "linkedin_click": "LinkedIn",

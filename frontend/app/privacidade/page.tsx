@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Data da última atualização da política (YYYY-MM-DD). */
-const UPDATED_AT = "2026-12-09";
+const UPDATED_AT = "2026-12-23";
 
 export default async function PrivacyPage() {
   const locale = await getLocale();
